@@ -158,6 +158,8 @@ h1{font-size:clamp(34px,4.6vw,48px);font-weight:700;font-style:italic;letter-spa
 .map .ch{padding:16px 20px 0;margin-bottom:6px}
 #map{display:block;width:100%;height:auto}
 #map .site{cursor:pointer}
+.mhint{display:none}
+@media(max-width:900px){.mhint{display:inline}}
 .mapfoot{padding:12px 20px 14px;border-top:1px solid var(--line);font-size:14px;min-height:64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
 .mapfoot .gm{display:flex;flex-wrap:wrap;gap:6px}
 .gmaps{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;white-space:nowrap}
@@ -224,9 +226,16 @@ th{font-weight:500;font-size:12.5px;color:var(--faint)}
 .iucn .ic .en{background:var(--yel);border-color:var(--yel);color:#16140f}
 .iucn .ic .dd{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .iucn small{display:block;margin-top:6px;font-size:12px;color:var(--faint)}
-.iuleg{display:flex;flex-wrap:wrap;gap:6px 18px}
-.iuleg span{display:inline-flex;align-items:center;gap:7px}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px}.sw.en{background:var(--yel)}.sw.dd{background:var(--ink)}
+.iurows{display:grid;gap:0;margin-top:4px}
+.iur{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.iur .ib{width:34px;height:34px;border-radius:9px;display:grid;place-items:center}
+.iur .ib .lucide{width:18px;height:18px}
+.iur.en .ib{background:var(--yel);color:#16140f}
+.iur.dd .ib{background:var(--ink);color:var(--bg)}
+.iur b{font-weight:600;font-size:14.5px;margin-right:8px}
+.iur small{font-size:12.5px;color:var(--faint)}
+.iur p{margin:3px 0 0;font-size:13.5px;color:var(--mute)}
+.iucn .ic div .lucide{width:13px;height:13px;margin-right:4px;vertical-align:-2px}
 #tl{display:block;width:100%;height:auto;margin:-4px 0 8px}
 .steps{display:grid;gap:0}
 .steps div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
@@ -285,12 +294,24 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
  .tax{grid-template-columns:repeat(2,minmax(0,1fr))}
  .row{grid-template-columns:7em minmax(0,1fr) 5.4em;font-size:13.5px}
  .iucn .ic div{font-size:11px}
+ .iucn .ic div .lucide{display:none}
  .iucn{gap:8px}
  .mlist{grid-template-columns:minmax(0,1fr)}
  .tag{font-size:11.5px}
  .stage{min-height:0}#c3d{flex:none;height:340px;min-height:0}
  .bt small{display:none}.logo img{height:28px}
  .card{padding:16px}.card.v3d,.card.map{padding:0}.v3d .ch,.map .ch{padding:14px 16px 0}.note3d{padding:0 16px 12px}
+}
+/* Material tipo en celular: mapa primero y deslizable; lotes en una fila horizontal */
+@media(max-width:900px){
+ .gmat{display:flex;flex-direction:column}
+ .gmat .map{order:-1}
+ .dhint{display:none}
+ .mapscroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+ .mapscroll::-webkit-scrollbar{display:none}
+ #map{width:640px;max-width:none}
+ .lots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin}
+ .lot{flex:0 0 min(78%,290px);scroll-snap-align:start;min-height:150px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -361,8 +382,8 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
    <p class="small" style="margin:14px 0 0">MNNC: Museo Nacional de Historia Natural, Santiago. CEUDA: Colección Entomológica de la Universidad de Atacama, Copiapó. VMDC: colección privada de Víctor Manuel Diéguez, Santiago.</p>
   </div>
   <div class="card map">
-   <div class="ch"><h3><i data-lucide="map" aria-hidden="true"></i>Cordillera de Atacama</h3><span>P.N. Nevado de Tres Cruces</span></div>
-   <svg id="map" viewBox="0 0 800 520" role="img" aria-label="Mapa de las localidades de Eriopis maricunga en la cordillera de Atacama"></svg>
+   <div class="ch"><h3><i data-lucide="map" aria-hidden="true"></i>Cordillera de Atacama</h3><span class="dhint">P.N. Nevado de Tres Cruces</span><span class="mhint">Deslice el mapa para recorrerlo</span></div>
+   <div class="mapscroll" id="mapscroll"><svg id="map" viewBox="0 0 800 520" role="img" aria-label="Mapa de las localidades de Eriopis maricunga en la cordillera de Atacama"></svg></div>
    <div class="mapfoot" id="mapfoot" aria-live="polite"></div>
   </div>
  </div>
@@ -454,7 +475,10 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
   <div class="card">
    <div class="ch"><h3><i data-lucide="shield-alert" aria-hidden="true"></i>Categoría UICN</h3></div>
    <div class="iucn" id="iucn"></div>
-   <p class="small iuleg" style="margin:0"><span><i class="sw en"></i>EN · evaluación preliminar (B1a)</span><span><i class="sw dd"></i>DD · propuesta por los autores</span></p>
+   <div class="iurows">
+    <div class="iur en"><span class="ib"><i data-lucide="triangle-alert" aria-hidden="true"></i></span><div><b>EN · En peligro</b><small>Evaluación preliminar</small><p>Criterio B1a: extensión de presencia menor a 5.000 km² y conocida de cinco localidades o menos. La especie se ha encontrado solo en tres lagunas.</p></div></div>
+    <div class="iur dd"><span class="ib"><i data-lucide="circle-help" aria-hidden="true"></i></span><div><b>DD · Datos insuficientes</b><small>Propuesta por los autores</small><p>Categoría provisoria mientras se reúne más información sobre la especie.</p></div></div>
+   </div>
   </div>
   <div class="card">
    <div class="ch"><h3><i data-lucide="calendar-days" aria-hidden="true"></i>Cronología</h3></div>
@@ -578,7 +602,7 @@ $('steps').innerHTML=STEPS.map(([d,t,k],i)=>`<div class="${k?'k':''}"><b><span c
 
 /* UICN: NE y DD van aparte de la escala de amenaza, como en la gráfica oficial */
 {const IU={NE:'No evaluada',DD:'Datos insuficientes',LC:'Preocupación menor',NT:'Casi amenazada',VU:'Vulnerable',EN:'En peligro',CR:'En peligro crítico',EW:'Extinta en estado silvestre',EX:'Extinta'};
- const cells=cs=>`<div class="ic" style="--n:${cs.length}">${cs.map(c=>`<div class="${c==='EN'?'en':c==='DD'?'dd':''}" data-tip="<b>${c}</b> · ${IU[c]}${c==='EN'?'<br>Evaluación preliminar (B1a)':c==='DD'?'<br>Propuesta por los autores':''}">${c}</div>`).join('')}</div>`;
+ const cells=cs=>`<div class="ic" style="--n:${cs.length}">${cs.map(c=>`<div class="${c==='EN'?'en':c==='DD'?'dd':''}" data-tip="<b>${c}</b> · ${IU[c]}${c==='EN'?'<br>Evaluación preliminar (B1a)':c==='DD'?'<br>Propuesta por los autores':''}">${c==='EN'?'<i data-lucide=\"triangle-alert\" aria-hidden=\"true\"></i>':c==='DD'?'<i data-lucide=\"circle-help\" aria-hidden=\"true\"></i>':''}${c}</div>`).join('')}</div>`;
  $('iucn').innerHTML=`<div>${cells(['NE','DD'])}<small>Sin evaluar</small></div><div>${cells(['LC','NT','VU','EN','CR','EW','EX'])}<small>Riesgo de extinción creciente →</small></div>`;}
 
 /* Galería */
@@ -678,11 +702,16 @@ function drawMap(){
  $('mapfoot').innerHTML=`<div><b>${l.cat} · ${l.loc}</b><span class="m">${[l.xy,l.d,l.det||l.n,l.dep].filter(Boolean).join(' · ')}</span></div><div class="gm">${gm}</div>`;
  window.lucide&&lucide.createIcons();
 }
-function select(i){sel=i;document.querySelectorAll('.lot').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));drawMap();}
-const pickSite=k=>{const i=LOTS.findIndex(l=>l.s[0]===k);if(i>=0)select(i);};
+/* En celular el mapa es más ancho que la pantalla: se centra en las lagunas del lote, y el lote elegido se muestra en la fila deslizable */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function centerMap(smooth){const sc=$('mapscroll');if(sc.scrollWidth<=sc.clientWidth+1)return;const xs=LOTS[sel].s.map(k=>SHOW[k][0]),cx=(Math.min(...xs)+Math.max(...xs))/2;
+ sc.scrollTo({left:cx/W*sc.scrollWidth-sc.clientWidth/2,behavior:smooth&&!RM?'smooth':'auto'});}
+function select(i,fromMap){sel=i;document.querySelectorAll('.lot').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));drawMap();centerMap(true);
+ if(fromMap){const l=$('lots'),b=l.querySelector(`[data-i="${i}"]`);if(l.scrollWidth>l.clientWidth+1)l.scrollTo({left:b.offsetLeft-l.offsetLeft,behavior:RM?'auto':'smooth'});}}
+const pickSite=k=>{const i=LOTS.findIndex(l=>l.s[0]===k);if(i>=0)select(i,true);};
 svg.addEventListener('click',e=>{const s=e.target.closest('.site');if(s)pickSite(s.dataset.k);});
 svg.addEventListener('keydown',e=>{const s=e.target.closest('.site');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickSite(s.dataset.k);}});
-drawMap();
+drawMap();centerMap(false);addEventListener('resize',()=>centerMap(false));
 
 /* Caracteres clave → modelo 3D */
 const CHARS=[['Mancha subapical en aleta de tiburón',0,'v-dor',0],['Manchas discales separadas 1,5–2 diámetros',1,'v-dor',0],['Borde amarillo que une las manchas',2,'v-iso',0],['Mancha pronotal anterior en escudo',3,'v-dor',0],['Margen pronotal amarillo',4,'v-iso',0],['Mandíbulas amarillo claro, ápice oscuro',5,'v-fro',0],['Ala posterior vestigial',6,'v-iso',1]];
