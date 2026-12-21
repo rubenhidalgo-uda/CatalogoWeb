@@ -350,10 +350,10 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
   </div>
 
   <div class="card v3d">
-   <div class="ch"><h3><i data-lucide="box" aria-hidden="true"></i>Modelo 3D</h3><span>Arrastre para girar · rueda o pellizco para acercar</span></div>
+   <div class="ch"><h3><i data-lucide="box" aria-hidden="true"></i>Modelo 3D</h3><span>Arrastre para girar · Ctrl + rueda para acercar</span></div>
    <div class="stage" id="stage">
     <div class="loading" id="loading">Cargando modelo 3D…</div>
-    <canvas id="c3d" aria-label="Modelo 3D interactivo de Eriopis maricunga. Arrastre para girar, rueda o pellizco para acercar."></canvas>
+    <canvas id="c3d" aria-label="Modelo 3D interactivo de Eriopis maricunga. Arrastre para girar; Ctrl más rueda para acercar."></canvas>
     <svg id="tagLines" aria-hidden="true"></svg>
     <div id="tags"></div>
     <div class="hint3d" id="hint3d" aria-hidden="true">Use dos dedos para girar el modelo</div>
@@ -775,10 +775,15 @@ ctl.enableDamping=true;ctl.dampingFactor=0.08;ctl.minDistance=2.6;ctl.maxDistanc
 ctl.touches={ONE:T.TOUCH.ROTATE,TWO:T.TOUCH.DOLLY_ROTATE};
 {const st=document.getElementById('stage'),hint=document.getElementById('hint3d');let ht;
  const one=e=>{if(e.target===cv&&e.touches.length<2){e.stopPropagation();
-  if(e.type==='touchstart'){hint.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>hint.classList.remove('on'),1400);}}
+  if(e.type==='touchstart'){hint.textContent='Use dos dedos para girar el modelo';hint.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>hint.classList.remove('on'),1400);}}
   else if(e.touches.length>=2)hint.classList.remove('on');};
  st.addEventListener('touchstart',one,{capture:true,passive:true});
  st.addEventListener('touchmove',one,{capture:true,passive:true});
+ /* Escritorio: la rueda desplaza la página; Ctrl + rueda (o pellizco en el trackpad) acerca el modelo */
+ const isMac=/Mac/.test(navigator.platform);
+ st.addEventListener('wheel',e=>{if(e.target!==cv||e.ctrlKey||e.metaKey)return;e.stopPropagation();
+  hint.textContent=isMac?'Use ⌘ + rueda para acercar el modelo':'Use Ctrl + rueda para acercar el modelo';
+  hint.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>hint.classList.remove('on'),1200);},{capture:true,passive:true});
  if(matchMedia('(pointer: coarse)').matches){const h=document.querySelector('.v3d .ch>span');if(h)h.textContent='Dos dedos para girar y acercar';cv.setAttribute('aria-label','Modelo 3D interactivo de Eriopis maricunga. Use dos dedos para girar y acercar.');}}
 ctl.target.set(0,0.05,0);
 
@@ -895,11 +900,12 @@ const tagLines=document.getElementById('tagLines');
 tagBox.innerHTML=TAGS.map(t=>`<div class="tag" style="opacity:0">${t[0]}</div>`).join('');
 const tagEls=[...tagBox.children];
 const ray=new T.Raycaster(),hitObjs=[];bug.traverse(o=>{if(o.isMesh&&o!==shadow&&!wings.includes(o))hitObjs.push(o);});
-let showTags=true,openT=0,openTarget=0,spin=false,focus=-1;
-window.bugFocus=i=>{focus=i;tagEls.forEach((el,j)=>el.classList.toggle('hot',j===i));};
+let showTags=true,openT=0,openTarget=0,spin=false,focus=-1,tagSizes=null,lastLines='';
+window.bugFocus=i=>{focus=i;tagEls.forEach((el,j)=>el.classList.toggle('hot',j===i));tagSizes=null;window.bug3dDirty&&window.bug3dDirty();};
 
 function placeTags(){
  const w=cv.clientWidth,h=cv.clientHeight,placed=[];let lines='';
+ if(!tagSizes)tagSizes=tagEls.map(el=>[el.offsetWidth,el.offsetHeight]);
  TAGS.forEach((t,i)=>{const el=tagEls[i];
   if(!showTags||(t[3]&&openT<0.6)||(focus>=0&&focus!==i)){el.style.opacity=0;return;}
   const p=t[1]();
@@ -909,7 +915,7 @@ function placeTags(){
   const hit=ray.intersectObjects(hitObjs,false)[0];
   const vis=t[3]?true:(!hit||hit.distance>d-0.04);
   const s=p.clone().project(cam);
-  const x=(s.x+1)/2*w,y=(1-s.y)/2*h,lw=el.offsetWidth+14,lh=Math.max(14,el.offsetHeight/2+4),out=x>w*0.5;
+  const x=(s.x+1)/2*w,y=(1-s.y)/2*h,lw=tagSizes[i][0]+14,lh=Math.max(14,tagSizes[i][1]/2+4),out=x>w*0.5;
   /* Primero hacia afuera del modelo; si no cabe (pantallas angostas), hacia el otro lado */
   /* Se prueba: hacia afuera, hacia el otro lado y, si choca con otro rótulo, corrido arriba o abajo con una línea guía */
   const rect=(rt,dy)=>({x0:rt?x:x-lw,x1:rt?x+lw:x,y0:y+dy-lh,y1:y+dy+lh});
@@ -923,7 +929,7 @@ function placeTags(){
   if(!right){el.style.transform='translate(calc(-100% - 10px),-50%)';el.classList.add('r');}else{el.style.transform='';el.classList.remove('r');}
   if(dy)lines+=`<line x1="${x-6.5}" y1="${y}" x2="${x-6.5}" y2="${y+dy}"/><circle cx="${x-6.5}" cy="${y}" r="2.5"/>`;
  });
- tagLines.innerHTML=lines;
+ if(lines!==lastLines){tagLines.innerHTML=lines;lastLines=lines;}
 }
 
 /* vistas */
@@ -931,29 +937,41 @@ const VIEWS={'v-iso':[3.6,3.0,4.4],'v-dor':[0.001,6.4,0.4],'v-lat':[-0.2,0.5,6.2
 let tween=null;
 Object.keys(VIEWS).forEach(id=>document.getElementById(id).addEventListener('click',()=>{
  Object.keys(VIEWS).forEach(k=>document.getElementById(k).setAttribute('aria-pressed',k===id));
- const to=V(...VIEWS[id]);if(reduce){cam.position.copy(to);return;}
- tween={from:cam.position.clone(),to,t:0};}));
+ const to=V(...VIEWS[id]);if(reduce){cam.position.copy(to);dirty=true;kick();return;}
+ tween={from:cam.position.clone(),to,t:0};kick();}));
 const tg=(id,fn)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on);});};
-tg('t-open',on=>{openTarget=on?1:0;if(reduce)openT=openTarget;});
-tg('t-tags',on=>{showTags=on;});
-tg('t-spin',on=>{spin=on;ctl.autoRotate=on;ctl.autoRotateSpeed=1.6;});
+tg('t-open',on=>{openTarget=on?1:0;if(reduce)openT=openTarget;dirty=true;kick();});
+tg('t-tags',on=>{showTags=on;dirty=true;kick();});
+tg('t-spin',on=>{spin=on;ctl.autoRotate=on;ctl.autoRotateSpeed=1.6;dirty=true;kick();});
 
-function size(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?46:32;cam.updateProjectionMatrix();}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?46:32;cam.updateProjectionMatrix();tagSizes=null;window.bug3dDirty&&window.bug3dDirty();}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 
-let last=performance.now();
+/* Dibujo bajo demanda: solo se renderiza cuando algo cambia (giro, animación, rótulos, tamaño),
+   y el bucle se detiene cuando el visor no está en pantalla. Así la página queda libre para el scroll. */
+let last=performance.now(),dirty=true,onScreen=true,running=false,lastW='';
+window.bug3dDirty=()=>{dirty=true;kick();};
+ctl.addEventListener('start',()=>{dirty=true;kick();});ctl.addEventListener('change',()=>{dirty=true;kick();});
+function kick(){if(!running&&onScreen){running=true;last=performance.now();requestAnimationFrame(frame);}}
 function frame(now){
  const dt=Math.min(0.05,(now-last)/1000);last=now;
- if(tween){tween.t=Math.min(1,tween.t+dt*1.6);const e=1-(1-tween.t)**3;cam.position.lerpVectors(tween.from,tween.to,e);if(tween.t>=1)tween=null;}
- if(openT!==openTarget){openT+=Math.sign(openTarget-openT)*Math.min(Math.abs(openTarget-openT),dt*1.4);}
+ let anim=false;
+ if(tween){tween.t=Math.min(1,tween.t+dt*1.6);const e=1-(1-tween.t)**3;cam.position.lerpVectors(tween.from,tween.to,e);if(tween.t>=1)tween=null;anim=true;}
+ if(openT!==openTarget){openT+=Math.sign(openTarget-openT)*Math.min(Math.abs(openTarget-openT),dt*1.4);anim=true;}
  const e=openT*openT*(3-2*openT);
  ely.forEach(p=>{const s=p.userData.s;p.rotation.set(s*-0.85*e,0,-0.16*e);});
- wings.forEach((w,i)=>{w.visible=openT>0.02;});
- ctl.update();renderer.render(scene,cam);placeTags();
- const ppu=cv.clientHeight/(2*Math.tan(cam.fov*Math.PI/360)*cam.position.distanceTo(ctl.target));sbar.style.width=(ppu*0.94).toFixed(0)+'px';
- requestAnimationFrame(frame);
+ wings.forEach(w=>{w.visible=openT>0.02;});
+ const moved=ctl.update();
+ if(moved||anim||dirty||spin){renderer.render(scene,cam);placeTags();
+  const ppu=cv.clientHeight/(2*Math.tan(cam.fov*Math.PI/360)*cam.position.distanceTo(ctl.target)),sw=(ppu*0.94).toFixed(0)+'px';
+  if(sw!==lastW){sbar.style.width=sw;lastW=sw;}}
+ dirty=false;
+ /* seguir mientras haya movimiento (incluida la inercia de los controles); si no, dormir */
+ if(onScreen&&(moved||anim||spin||tween)){requestAnimationFrame(frame);}else running=false;
 }
-requestAnimationFrame(frame);
+new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;if(onScreen){dirty=true;kick();}}).observe(stage);
+document.fonts&&document.fonts.ready.then(()=>{tagSizes=null;dirty=true;kick();});
+kick();
 }
 }
 </script>
