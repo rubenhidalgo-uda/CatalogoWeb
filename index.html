@@ -112,7 +112,9 @@ h1{font-size:clamp(34px,4.6vw,48px);font-weight:700;font-style:italic;letter-spa
 .v3d{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .v3d .ch{padding:16px 20px 0;margin:0}
 .stage{position:relative;min-height:440px;display:flex;flex-direction:column;flex:1}
-#c3d{display:block;width:100%;flex:1;min-height:400px;cursor:grab;touch-action:none}
+#c3d{display:block;width:100%;flex:1;min-height:400px;cursor:grab;touch-action:pan-x pan-y}
+.hint3d{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(22,25,27,.82);color:#fff;font-size:14px;font-weight:500;padding:10px 16px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap}
+.hint3d.on{opacity:1}
 #c3d:active{cursor:grabbing}
 .tag{position:absolute;pointer-events:none;font-size:12.5px;line-height:1.25;color:var(--ink);padding:2px 4px;transform:translate(8px,-50%);white-space:nowrap;transition:opacity .2s;text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 2px var(--card)}
 .tag::before{content:"";position:absolute;left:-10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--card);border:1.5px solid var(--ink)}
@@ -352,6 +354,7 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
     <div class="loading" id="loading">Cargando modelo 3D…</div>
     <canvas id="c3d" aria-label="Modelo 3D interactivo de Eriopis maricunga. Arrastre para girar, rueda o pellizco para acercar."></canvas>
     <div id="tags"></div>
+    <div class="hint3d" id="hint3d" aria-hidden="true">Use dos dedos para girar el modelo</div>
     <div class="scale3d" id="scale3d">1 mm<i id="sbar" style="width:60px"></i></div>
    </div>
    <div class="tools" role="toolbar" aria-label="Controles del modelo">
@@ -711,7 +714,10 @@ function select(i,fromMap){sel=i;document.querySelectorAll('.lot').forEach(b=>b.
 const pickSite=k=>{const i=LOTS.findIndex(l=>l.s[0]===k);if(i>=0)select(i,true);};
 svg.addEventListener('click',e=>{const s=e.target.closest('.site');if(s)pickSite(s.dataset.k);});
 svg.addEventListener('keydown',e=>{const s=e.target.closest('.site');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickSite(s.dataset.k);}});
-drawMap();centerMap(false);addEventListener('resize',()=>centerMap(false));
+drawMap();centerMap(false);
+/* Solo recentrar si cambia el ancho: en celular la barra del navegador cambia el alto al hacer scroll,
+   y recentrar en ese momento interrumpía el gesto del usuario */
+{let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;centerMap(false);}});}
 
 /* Caracteres clave → modelo 3D */
 const CHARS=[['Mancha subapical en aleta de tiburón',0,'v-dor',0],['Manchas discales separadas 1,5–2 diámetros',1,'v-dor',0],['Borde amarillo que une las manchas',2,'v-iso',0],['Mancha pronotal anterior en escudo',3,'v-dor',0],['Margen pronotal amarillo',4,'v-iso',0],['Mandíbulas amarillo claro, ápice oscuro',5,'v-fro',0],['Ala posterior vestigial',6,'v-iso',1]];
@@ -727,7 +733,7 @@ $('charReset').addEventListener('click',()=>{document.querySelectorAll('#chars b
 
 /* Sección activa en la barra lateral */
 const links=[...document.querySelectorAll('.toc a')];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const a=links.find(a=>a.classList.contains('on'));if(a&&innerWidth<=900)a.scrollIntoView({block:'nearest',inline:'nearest'});}});},{rootMargin:'-30% 0px -60% 0px'});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const a=links.find(a=>a.classList.contains('on'));if(a&&innerWidth<=900){const t=a.parentElement;t.scrollTo({left:a.offsetLeft-t.offsetLeft-t.clientWidth/2+a.offsetWidth/2,behavior:'auto'});}}});},{rootMargin:'-30% 0px -60% 0px'});
 document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
 
 /* Íconos Lucide (si el CDN no carga, la página funciona igual sin íconos) */
@@ -753,6 +759,16 @@ const cam=new T.PerspectiveCamera(32,1,0.1,100);
 cam.position.set(3.6,3.0,4.4);
 const ctl=new T.OrbitControls(cam,cv);
 ctl.enableDamping=true;ctl.dampingFactor=0.08;ctl.minDistance=2.6;ctl.maxDistance=11;ctl.enablePan=false;
+/* Celular: un dedo desplaza la página; dos dedos giran y acercan el modelo.
+   Los toques de un dedo se detienen en el contenedor (fase de captura) para que OrbitControls no bloquee el scroll. */
+ctl.touches={ONE:T.TOUCH.ROTATE,TWO:T.TOUCH.DOLLY_ROTATE};
+{const st=document.getElementById('stage'),hint=document.getElementById('hint3d');let ht;
+ const one=e=>{if(e.target===cv&&e.touches.length<2){e.stopPropagation();
+  if(e.type==='touchstart'){hint.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>hint.classList.remove('on'),1400);}}
+  else if(e.touches.length>=2)hint.classList.remove('on');};
+ st.addEventListener('touchstart',one,{capture:true,passive:true});
+ st.addEventListener('touchmove',one,{capture:true,passive:true});
+ if(matchMedia('(pointer: coarse)').matches){const h=document.querySelector('.v3d .ch>span');if(h)h.textContent='Dos dedos para girar y acercar';cv.setAttribute('aria-label','Modelo 3D interactivo de Eriopis maricunga. Use dos dedos para girar y acercar.');}}
 ctl.target.set(0,0.05,0);
 
 scene.add(new T.HemisphereLight(0xffffff,0x8a8f88,0.95));
