@@ -735,7 +735,16 @@ $('charReset').addEventListener('click',()=>{document.querySelectorAll('#chars b
 
 /* Sección activa en la barra lateral */
 const links=[...document.querySelectorAll('.toc a')];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const a=links.find(a=>a.classList.contains('on'));if(a&&innerWidth<=900){const t=a.parentElement;t.scrollTo({left:a.offsetLeft-t.offsetLeft-t.clientWidth/2+a.offsetWidth/2,behavior:'auto'});}}});},{rootMargin:'-30% 0px -60% 0px'});
+/* Celular: el menú es una barra horizontal; se centra en la sección activa al cambiar de sección
+   y también cuando la página deja de moverse (por si el usuario lo deslizó a mano) */
+const toc=document.querySelector('.toc');let tocTouch=false,tocT;
+const syncToc=smooth=>{if(innerWidth>900||tocTouch)return;const a=links.find(a=>a.classList.contains('on'));if(!a)return;
+ const left=a.offsetLeft-toc.offsetLeft-toc.clientWidth/2+a.offsetWidth/2;if(Math.abs(toc.scrollLeft-left)<4)return;
+ toc.scrollTo({left,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});};
+toc.addEventListener('touchstart',()=>{tocTouch=true;},{passive:true});
+toc.addEventListener('touchend',()=>{setTimeout(()=>{tocTouch=false;},400);},{passive:true});
+addEventListener('scroll',()=>{clearTimeout(tocT);tocT=setTimeout(()=>syncToc(true),180);},{passive:true});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));syncToc(true);}});},{rootMargin:'-30% 0px -60% 0px'});
 document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
 
 /* Íconos Lucide (si el CDN no carga, la página funciona igual sin íconos) */
