@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha Eriopis maricunga</title>
+<meta name="claude:search" content="Ficha científica de catálogo entomológico de la chinita andina Eriopis maricunga (Coccinellidae), descrita en 2026 en la Región de Atacama, Chile. Incluye un modelo 3D interactivo, lotes del material tipo enlazados a un mapa de localidades, taxonomía, morfometría, hábitat y conservación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f4f3,#0e1a21);--card:light-dark(#fff,#15242d);--ink:light-dark(#16191b,#eef2f0);--mute:light-dark(#56636a,#a3b5bb);--faint:light-dark(#7d898e,#7f939a);
+--line:light-dark(#e1e6e5,#26373f);--soft:light-dark(#f6f8f7,#1a2b35);--navy:light-dark(#31475a,#d3e2ea);--brand:#31475a;
+--yel:#f8ba26;--yink:light-dark(#86600a,#f8ba26);--ok:light-dark(#1f8a5b,#5cc794);--lag:light-dark(#325d70,#7fb0c0);--salt:light-dark(#eef3f1,#1c3441);--grn:light-dark(#34805d,#6cc39a);
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--hb:58px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--hb) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15}
+p{margin:0 0 10px;max-width:70ch}
+a{color:inherit}
+i,em{font-style:italic}
+.mono{font-family:var(--mono)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+
+/* barra superior */
+.bar{position:sticky;top:0;z-index:20;height:var(--hb);display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{background:#fff;border-radius:8px;padding:3px 6px;display:flex}
+.logo img{height:34px;width:auto;display:block}
+.bt{display:flex;flex-direction:column;line-height:1.25}
+.bt b{font-size:16px;font-weight:700}
+.bt small{font-size:12.5px;color:var(--faint)}
+.bar .pill{margin-left:auto}
+
+/* estructura */
+.app{display:grid;grid-template-columns:268px minmax(0,1fr)}
+aside{position:sticky;top:var(--hb);height:calc(100vh - var(--hb));overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:22px 14px 28px}
+.lab{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 6px 2px}
+.toc a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;text-decoration:none;font-size:14px;color:var(--mute)}
+.toc a .lucide{width:17px;height:17px;flex:none;color:var(--faint)}
+.toc a:hover{background:var(--soft);color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:600;background:var(--soft)}
+.toc a.on .lucide{color:var(--yink)}
+.charbar{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.charbar .hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 2px 8px}
+.charbar .hd b{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.charbar .hd span{font-size:12.5px;color:var(--faint)}
+.charbar .reset{margin:0 0 0 auto}
+.chars{display:flex;flex-wrap:wrap;gap:6px}
+.chars button{display:inline-flex;gap:8px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);padding:6px 12px 6px 10px;border-radius:999px;cursor:pointer;font-size:13px;line-height:1.3}
+.chars button::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--yel)}
+.chars button:hover{background:var(--soft)}
+.chars button[aria-pressed=true]{background:var(--soft);font-weight:600}
+.chars button[aria-pressed=true]::before{background:var(--yel)}
+.reset{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--faint);font-size:13px;cursor:pointer;padding:4px 6px}
+.reset:hover{color:var(--ink)}
+
+main{padding:38px clamp(16px,3.6vw,52px) 30px;max-width:1340px;width:100%;margin:0 auto}
+section{padding-top:44px}
+.sh{margin-bottom:16px}
+.sh h2{font-size:clamp(22px,2.4vw,27px);font-weight:700;letter-spacing:-.01em}
+.sh p{color:var(--mute);margin:6px 0 0}
+
+/* encabezado */
+.crumb{font:13px var(--mono);color:var(--faint);margin-bottom:10px}
+h1{font-size:clamp(34px,4.6vw,48px);font-weight:700;font-style:italic;letter-spacing:-.02em}
+.auth{font-size:16px;color:var(--mute);margin:8px 0 12px}
+.auth b{color:var(--ink);font-weight:600}
+.lede{font-size:17px;color:var(--mute);max-width:72ch;margin-bottom:22px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--card);white-space:nowrap}
+.pill.y{border-color:color-mix(in srgb,var(--yel) 70%,transparent);background:color-mix(in srgb,var(--yel) 14%,var(--card));color:var(--yink)}
+.pill.y::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yel)}
+
+/* tarjetas */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.ch h3{font-size:15.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.ch h3 .lucide{width:18px;height:18px;flex:none;color:var(--yink)}
+.lucide{flex:none}
+.ch>span{font-size:13px;color:var(--faint)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gtop{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:20px}
+.gmat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:20px}
+.small{font-size:13px;color:var(--mute)}
+
+/* visor 3D */
+.v3d{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.v3d .ch{padding:16px 20px 0;margin:0}
+.stage{position:relative;min-height:440px;display:flex;flex-direction:column;flex:1}
+#c3d{display:block;width:100%;flex:1;min-height:400px;cursor:grab;touch-action:none}
+#c3d:active{cursor:grabbing}
+.tag{position:absolute;pointer-events:none;font-size:12.5px;line-height:1.25;color:var(--ink);padding:2px 4px;transform:translate(8px,-50%);white-space:nowrap;transition:opacity .2s;text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 2px var(--card)}
+.tag::before{content:"";position:absolute;left:-10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--card);border:1.5px solid var(--ink)}
+.tag.r::before{left:auto;right:-10px}
+.tag.hot{font-weight:600;font-size:13.5px}.tag.hot::before{background:var(--yel);border-color:#16140f;width:9px;height:9px;margin-top:-4.5px}
+.scale3d{position:absolute;right:18px;top:12px;font:12px var(--mono);color:var(--faint);text-align:right}
+.scale3d i{display:block;height:5px;margin-top:4px;margin-left:auto;background:linear-gradient(90deg,var(--ink) 50%,var(--card) 50%);border:1px solid var(--ink)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid var(--line)}
+.tools button,.btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.tools button:hover,.btn:hover{background:var(--soft)}
+.tools button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tools .sp{flex:1}
+.tools .lucide,.btn .lucide,.reset .lucide{width:15px;height:15px}
+.note3d{font-size:12.5px;color:var(--faint);padding:0 20px 12px}
+
+/* panel de detalle */
+.det{display:flex;flex-direction:column}
+.det .ch h3{font:600 19px var(--mono);letter-spacing:-.01em}
+.det .ch h3 i{font-family:Inter,system-ui,sans-serif;font-size:20px}
+.hab{background:#fff;border-radius:10px;height:210px;display:grid;place-items:center;margin-bottom:12px;overflow:hidden;cursor:zoom-in}
+.hab img{max-height:196px;width:auto;display:block}
+.kv{display:grid;grid-template-columns:18px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.kv .lucide{width:18px;height:18px;color:var(--yink);grid-row:span 2;align-self:start;margin-top:1px}
+.kv b{font-weight:600;color:var(--navy);text-align:right;white-space:nowrap}
+.kv small{grid-column:2/-1;font-size:12.5px;color:var(--faint);margin-top:-2px}
+.kv span{display:flex;flex-direction:column}
+
+/* lotes */
+.lots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lot{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px 12px;cursor:pointer;display:flex;flex-direction:column;gap:5px;min-height:148px}
+.lot:hover{border-color:var(--faint)}
+.lot[aria-pressed=true]{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.lot .t{display:flex;justify-content:space-between;gap:8px;font:500 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.02em}
+.lot b{font-size:14.5px;font-weight:600;line-height:1.3}
+.lot .m{font:11.5px/1.45 var(--mono);color:var(--faint)}
+.lot .s{margin-top:auto;font-size:13px;color:var(--ok)}
+.lot .s.h{color:var(--yink);font-weight:600}
+.lot .s.o{color:var(--faint)}
+
+/* mapa */
+.map{padding:0;overflow:hidden}
+.map .ch{padding:16px 20px 0;margin-bottom:6px}
+#map{display:block;width:100%;height:auto}
+#map .site{cursor:pointer}
+.mapfoot{padding:12px 20px 14px;border-top:1px solid var(--line);font-size:14px;min-height:64px}
+.mapfoot b{font-weight:600}
+.mapfoot .m{font:12.5px var(--mono);color:var(--mute);display:block;margin-top:2px}
+
+/* barras */
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:14px}
+.row .v{text-align:right;font:12.5px var(--mono);color:var(--mute)}
+.track{position:relative;height:14px;background:var(--salt);border-radius:4px}
+.track i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--ink)}
+.track i.y{background:var(--yel)}.track i.l{background:var(--lag)}
+.track i.band{background:color-mix(in srgb,var(--lag) 20%,transparent);border:1px dashed var(--lag)}
+
+/* taxonomía */
+.tax{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.tax div{background:var(--soft);border:1px solid var(--line);padding:10px 10px 12px;border-radius:10px}
+.tax .tt{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}
+.tax .tt .lucide{width:16px;height:16px;color:var(--faint)}
+.tax div:last-child .tt .lucide{color:var(--yel)}
+.tax small{display:block;font:11.5px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.03em}
+.tax b{font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
+.tax div:last-child{background:var(--brand);border-color:var(--brand);color:#fff}.tax div:last-child small{color:#cbd9d9}.tax div:last-child b{color:var(--yel)}
+
+/* galería */
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.gal .ph{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;position:relative}
+.gal .ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.gal .ph svg{width:26%;max-width:84px;height:auto;color:var(--faint);opacity:.7;stroke-width:1.25}
+.gal .ph::after{content:"";position:absolute;inset:12px;border:1.5px dashed var(--line);border-radius:8px;pointer-events:none}
+.gal .ph.has::after{display:none}
+.gal .ph.photo{background:#fff}.gal .ph.photo img{object-fit:contain;padding:8px;position:absolute;inset:0}
+.gal figcaption{padding:12px 14px 14px;font-size:14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.gal figcaption b{font-weight:600}
+.gal figcaption span{color:var(--mute);font-size:13.5px}
+.gal .cr{font:11.5px var(--mono)!important;color:var(--faint)!important;margin-top:4px}
+dialog#lb{border:0;border-radius:14px;padding:14px;max-width:min(1000px,94vw);background:var(--card);color:var(--ink)}
+dialog#lb img{max-width:100%;max-height:75vh;display:block;margin:auto;background:#fff;border-radius:8px}
+dialog#lb::backdrop{background:rgba(14,26,33,.7)}
+
+/* hábitat */
+.site h3{font-size:15.5px;font-weight:600;margin-bottom:2px;display:flex;align-items:center;gap:7px}
+.site h3 .lucide{width:17px;height:17px;color:var(--lag)}
+.site .m{font:12.5px var(--mono);color:var(--faint);margin-bottom:8px}
+.site p{font-size:14px;margin:0}
+.plants{display:flex;flex-wrap:wrap;gap:8px}
+.plants span{padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--grn) 13%,transparent);font-style:italic;font-size:14px}
+
+/* comparación */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;font-size:12.5px;color:var(--faint)}
+.compare td:first-child{color:var(--mute)}
+.compare td:nth-child(2){font-weight:600;color:var(--navy)}
+
+/* conservación y cronología */
+.iucn{display:grid;grid-template-columns:2fr 7fr;gap:14px;margin:4px 0 12px}
+.iucn .ic{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
+.iucn .ic div{text-align:center;padding:10px 0;border-radius:8px;font:600 13.5px var(--mono);background:var(--soft);border:1px solid var(--line);color:var(--faint);cursor:default}
+.iucn .ic .en{background:var(--yel);border-color:var(--yel);color:#16140f}
+.iucn .ic .dd{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.iucn small{display:block;margin-top:6px;font-size:12px;color:var(--faint)}
+.iuleg{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iuleg span{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px}.sw.en{background:var(--yel)}.sw.dd{background:var(--ink)}
+#tl{display:block;width:100%;height:auto;margin:-4px 0 8px}
+.steps{display:grid;gap:0}
+.steps div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.steps b{font:500 12.5px var(--mono);color:var(--mute);padding-top:2px;display:flex;align-items:center;gap:8px}
+.steps .num{display:inline-grid;place-items:center;flex:none;width:19px;height:19px;border-radius:50%;border:1.5px solid var(--ink);font:600 10.5px var(--mono);color:var(--ink)}
+.steps div.k .num{background:var(--yel);border-color:var(--yel);color:#16140f}
+.steps div.k b{color:var(--yink)}
+
+/* gráficos SVG */
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+.bug *{vector-effect:non-scaling-stroke}
+.morph{display:grid;gap:12px}
+#morphsvg{display:block;width:100%;max-width:330px;height:auto;margin:auto}
+.mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.mlist div{display:flex;align-items:baseline;gap:8px;padding:7px 6px;border-top:1px solid var(--line);font-size:13.5px;cursor:default;transition:background .12s}
+.mlist b{font-weight:600;width:1.9em;flex:none}
+.mlist small{color:var(--faint);font-size:12px}
+.mlist em{margin-left:auto;font:normal 12.5px var(--mono);color:var(--mute);white-space:nowrap}
+.mlist div.on{background:color-mix(in srgb,var(--yel) 20%,transparent)}
+.dim{color:var(--faint);cursor:default}
+.dim line{stroke:currentColor;stroke-width:1.2}
+.dim .ext{stroke-dasharray:2 3;opacity:.7}
+.dim text{fill:var(--ink);font-size:13px;font-weight:600}
+.dim text .val{fill:var(--mute);font:400 11.5px var(--mono)}
+.dim.on{color:var(--yink)}.dim.on line{stroke-width:2}.dim.on .ext{opacity:1}
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.4;padding:6px 10px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .12s;left:0;top:0}
+.tip.on{opacity:1}
+.steps div.k span{font-weight:600}
+
+.cite{background:var(--brand);color:#f4f6f2;border-color:var(--brand);font-size:15px}
+.cite .btn{margin-top:14px;background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.cite .btn:hover{background:rgba(255,255,255,.1)}
+.links a{display:flex;align-items:center;gap:6px;padding:6px 0}
+.links a .lucide{width:14px;height:14px;color:var(--faint)}
+.ia .lucide{width:16px;height:16px;color:var(--yink);vertical-align:-3px;margin-right:6px}
+.ia{background:var(--soft);border-left:4px solid var(--yel);padding:12px 16px;border-radius:8px;font-size:13.5px;margin-top:14px;max-width:none}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:1180px){.gtop,.gmat{grid-template-columns:minmax(0,1fr)}.lots{grid-template-columns:repeat(3,minmax(0,1fr))}.tax{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ aside{position:sticky;top:var(--hb);height:auto;z-index:15;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}
+ aside .lab{display:none}
+ .toc{display:flex;overflow-x:auto;gap:2px;scrollbar-width:none}
+ .toc a{white-space:nowrap;flex:none}
+ html{scroll-padding-top:calc(var(--hb) + 64px)}
+ .g2,.g3{grid-template-columns:minmax(0,1fr)}
+ .lots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bar .pill{display:none}
+}
+@media(max-width:600px){
+ main{padding-top:24px}
+ .lots,.gal{grid-template-columns:minmax(0,1fr)}
+ .lot{min-height:0}
+ .tax{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .row{grid-template-columns:7em minmax(0,1fr) 5.4em;font-size:13.5px}
+ .iucn .ic div{font-size:11px}
+ .iucn{gap:8px}
+ .mlist{grid-template-columns:minmax(0,1fr)}
+ .tag{font-size:11.5px}
+ .stage{min-height:0}#c3d{flex:none;height:340px;min-height:0}
+ .bt small{display:none}.logo img{height:28px}
+ .card{padding:16px}.card.v3d,.card.map{padding:0}.v3d .ch,.map .ch{padding:14px 16px 0}.note3d{padding:0 16px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+ <span class="logo"><img src="logo.png" alt="Universidad de Atacama" width="640" height="206"></span>
+ <div class="bt"><b>Catálogo entomológico</b><small>Laboratorio de Entomología · Colección Entomológica UDA (CEUDA) · Copiapó</small></div>
+ <span class="pill">Ficha de especie</span>
+</header>
+
+<div class="app">
+<aside>
+ <div class="lab">En esta ficha</div>
+ <nav class="toc" aria-label="Secciones">
+  <a href="#resumen"><i data-lucide="bug" aria-hidden="true"></i>Resumen</a><a href="#material"><i data-lucide="map-pin" aria-hidden="true"></i>Material tipo y mapa</a><a href="#morfologia"><i data-lucide="ruler" aria-hidden="true"></i>Morfología</a><a href="#taxonomia"><i data-lucide="network" aria-hidden="true"></i>Taxonomía</a><a href="#imagenes"><i data-lucide="image" aria-hidden="true"></i>Imágenes</a><a href="#habitat"><i data-lucide="mountain-snow" aria-hidden="true"></i>Hábitat</a><a href="#biologia"><i data-lucide="microscope" aria-hidden="true"></i>Biología</a><a href="#afines"><i data-lucide="git-compare" aria-hidden="true"></i>Especies afines</a><a href="#conservacion"><i data-lucide="shield-alert" aria-hidden="true"></i>Conservación</a><a href="#referencia"><i data-lucide="book-open" aria-hidden="true"></i>Referencia</a>
+ </nav>
+</aside>
+
+<main>
+<section id="resumen" style="padding-top:0">
+ <div class="crumb">Insecta · Coleoptera · Coccinellidae · Coccinellinae</div>
+ <h1>Eriopis maricunga</h1>
+ <div class="auth">González &amp; Tello, 2026 · <b>chinita de los salares altoandinos</b></div>
+ <p class="lede">Mariquita negra con manchas amarillas a anaranjadas, descubierta en los humedales salinos del Parque Nacional Nevado de Tres Cruces. Es el coccinélido registrado más al sur por encima de los 4.000 m en Sudamérica.</p>
+
+ <div class="gtop">
+  <div class="card v3d">
+   <div class="ch"><h3><i data-lucide="box" aria-hidden="true"></i>Modelo 3D</h3><span>Arrastre para girar · rueda o pellizco para acercar</span></div>
+   <div class="stage" id="stage">
+    <div class="loading" id="loading">Cargando modelo 3D…</div>
+    <canvas id="c3d" aria-label="Modelo 3D interactivo de Eriopis maricunga. Arrastre para girar, rueda o pellizco para acercar."></canvas>
+    <div id="tags"></div>
+    <div class="scale3d" id="scale3d">1 mm<i id="sbar" style="width:60px"></i></div>
+   </div>
+   <div class="tools" role="toolbar" aria-label="Controles del modelo">
+    <button id="v-iso" aria-pressed="true">3/4</button>
+    <button id="v-dor" aria-pressed="false">Dorsal</button>
+    <button id="v-lat" aria-pressed="false">Lateral</button>
+    <button id="v-fro" aria-pressed="false">Frontal</button>
+    <button id="v-ven" aria-pressed="false">Ventral</button>
+    <button id="t-open" aria-pressed="false"><i data-lucide="unfold-horizontal" aria-hidden="true"></i>Abrir élitros</button>
+    <button id="t-tags" aria-pressed="true"><i data-lucide="tags" aria-hidden="true"></i>Rótulos</button>
+    <button id="t-spin" aria-pressed="false"><i data-lucide="rotate-3d" aria-hidden="true"></i>Girar</button>
+   </div>
+   <div class="charbar">
+    <div class="hd"><b>Caracteres clave</b><span>Pulse uno para verlo en el modelo</span><button class="reset" id="charReset"><i data-lucide="rotate-ccw" aria-hidden="true"></i>Mostrar todos</button></div>
+    <div class="chars" id="chars"></div>
+   </div>
+   <div class="note3d">Reconstrucción elaborada con apoyo de IA a partir de la descripción del holotipo. No es un escaneo del ejemplar.</div>
+  </div>
+
+  <div class="card det">
+   <div class="ch"><h3><i>E. maricunga</i></h3><span class="pill y">Especie nueva · 2026</span></div>
+   <div class="hab" id="habBtn"><img src="habitus.jpg" alt="Hábitus dorsal del adulto de Eriopis maricunga"></div>
+   <div id="kv"></div>
+  </div>
+ </div>
+</section>
+
+<section id="material">
+ <div class="sh"><h2>Material tipo y localidades</h2><p>41 ejemplares de tres lagunas salinas. Seleccione un lote para ubicarlo en el mapa, o pulse un punto del mapa.</p></div>
+ <div class="gmat">
+  <div class="card">
+   <div class="ch"><h3><i data-lucide="layers" aria-hidden="true"></i>Lotes de la serie tipo</h3><span>Recolector: F. Tello, Laboratorio de Entomología UDA</span></div>
+   <div class="lots" id="lots"></div>
+   <p class="small" style="margin:14px 0 0">MNNC: Museo Nacional de Historia Natural, Santiago. CEUDA: Colección Entomológica de la Universidad de Atacama, Copiapó. VMDC: colección privada de Víctor Manuel Diéguez, Santiago.</p>
+  </div>
+  <div class="card map">
+   <div class="ch"><h3><i data-lucide="map" aria-hidden="true"></i>Cordillera de Atacama</h3><span>P.N. Nevado de Tres Cruces</span></div>
+   <svg id="map" viewBox="0 0 800 520" role="img" aria-label="Mapa de las localidades de Eriopis maricunga en la cordillera de Atacama"></svg>
+   <div class="mapfoot" id="mapfoot" aria-live="polite"></div>
+  </div>
+ </div>
+ <p class="small" style="margin-top:12px;max-width:none">Coordenadas de las etiquetas del material tipo. Límite internacional según Natural Earth. El artículo publica para Laguna Verde la latitud −28,881517; la laguna está en −26,88, que es la posición usada en el mapa.</p>
+</section>
+
+<section id="morfologia">
+ <div class="sh"><h2>Diagnosis y descripción</h2></div>
+ <div class="g2">
+  <div class="card">
+   <p>Cuerpo negro con marcas amarillas a anaranjadas. El pronoto tiene los <b>márgenes laterales amarillos</b>, ensanchados hacia los ángulos anteriores, y dos manchas discales pequeñas: la anterior más grande y con forma de escudo.</p>
+   <p>Cada élitro lleva <b>siete manchas en patrón 2:2:2:1</b>. Las discales son casi circulares y están separadas entre sí por 1,5 a 2 veces su diámetro. La mancha subapical tiene <b>forma de aleta de tiburón</b>. Un borde amarillo angosto une las manchas basal, laterales y apical.</p>
+   <p>Cabeza enteramente negra, mandíbulas amarillo claro con ápices oscuros, antenas marrón oscuro a negro. Patas negras con tarsos marrón oscuro; uñas tarsales bífidas con un diente basal muy corto. Por debajo es negra, con márgenes hipomerales y epipleuras amarillas, y el mesepímero y el tercio posterior del metepímero blanco marfil.</p>
+   <p style="margin:0">Carece de carenas prosternales y de líneas postcoxales metaventrales y abdominales. <b>Las alas metatorácicas están reducidas y no son funcionales.</b></p>
+  </div>
+  <div class="card">
+   <div class="ch"><h3><i data-lucide="ruler" aria-hidden="true"></i>Morfometría (mm)</h3><span>Rango de la serie tipo</span></div>
+   <div class="morph">
+    <svg id="morphsvg" viewBox="0 0 295 340" role="img" aria-label="Silueta dorsal esquemática de E. maricunga con las medidas de la serie tipo"></svg>
+    <div class="mlist" id="morpho" role="list"></div>
+   </div>
+   <p class="small" style="margin:14px 0 0">Silueta esquemática con las proporciones promedio de la serie tipo. Pase el cursor por una medida para ubicarla. MH se mide de perfil.</p>
+  </div>
+ </div>
+</section>
+
+<section id="taxonomia">
+ <div class="sh"><h2>Clasificación taxonómica</h2><p>Género sudamericano de coccinélidos depredadores. El nombre específico es un sustantivo en aposición que alude al Salar de Maricunga, junto al cual se encuentran los humedales donde vive.</p></div>
+ <div class="tax" id="tax"></div>
+</section>
+
+<section id="imagenes">
+ <div class="sh"><h2>Imágenes del ejemplar y su hábitat</h2><p>Fotografías reales del ejemplar, sus larvas y su hábitat, con su autoría y licencia. Pulse una foto para ampliarla.</p></div>
+ <div class="gal" id="gal"></div>
+</section>
+<dialog id="lb"><img id="lbimg" alt=""><p id="lbcap" class="small" style="margin:10px 0"></p><button class="btn" id="lbx">Cerrar</button></dialog>
+
+<section id="habitat">
+ <div class="sh"><h2>Bofedales, vegas y pajonales húmedos junto a salares</h2><p>Ambientes áridos, de alta salinidad y vegetación escasa. Los adultos se observaron caminando sobre el suelo y se capturaron con trampas de caída entre diciembre de 2025 y marzo de 2026.</p></div>
+ <div class="g3" id="sites"></div>
+ <div class="g2" style="margin-top:20px">
+  <div class="card">
+   <div class="ch"><h3><i data-lucide="mountain" aria-hidden="true"></i>Perfil altitudinal</h3><span>Altitud y distancia desde Copiapó</span></div>
+   <svg id="alt" class="chart" viewBox="0 0 520 260" role="img" aria-label="Altitud de Copiapó, Laguna Santa Rosa, Laguna Verde y dos volcanes según su distancia a Copiapó"></svg>
+   <p class="small" style="margin:10px 0 0">Distancias en línea recta. La franja marca el rango de altitud donde se ha encontrado la especie (3.700–4.350 m).</p>
+  </div>
+  <div class="card">
+   <div class="ch"><h3><i data-lucide="sprout" aria-hidden="true"></i>Plantas presentes en los sitios</h3></div>
+   <div class="plants" id="plants"></div>
+  </div>
+ </div>
+</section>
+
+<section id="biologia">
+ <div class="sh"><h2>Biología</h2></div>
+ <div class="g3">
+  <div class="card"><div class="ch"><h3><i data-lucide="plane-off" aria-hidden="true"></i>Sin capacidad de vuelo</h3></div><p style="margin:0">Las alas posteriores son vestigiales. La braquipteria es frecuente en insectos de alta montaña, donde el viento y el frío penalizan el vuelo. Pulse <b>Abrir élitros</b> en el modelo para ver las alas reducidas.</p></div>
+  <div class="card"><div class="ch"><h3><i data-lucide="egg" aria-hidden="true"></i>Se reproduce en el lugar</h3></div><p style="margin:0">Se recolectaron larvas de primer, tercer y cuarto estadio en Laguna Mirador y Laguna Sur, lo que indica que la especie completa su ciclo de vida en estos humedales.</p></div>
+  <div class="card"><div class="ch"><h3><i data-lucide="utensils" aria-hidden="true"></i>Dieta aún desconocida</h3></div><p style="margin:0">No se han documentado sus presas. El género <i>Eriopis</i> es predominantemente afidófago, es decir, se alimenta de pulgones.</p></div>
+ </div>
+</section>
+
+<section id="afines">
+ <div class="sh"><h2>Especies afines</h2><p>La especie más parecida es <i>E. minima</i>, de tamaño, coloración y alas reducidas similares. Las demás especies chilenas del género son claramente más grandes.</p></div>
+ <div class="g2">
+  <div class="card">
+   <div class="ch"><h3><i data-lucide="git-compare" aria-hidden="true"></i><span>Cómo separarla de <i>E. minima</i></span></h3></div>
+   <table class="compare">
+    <thead><tr><th>Carácter</th><th><i>E. maricunga</i></th><th><i>E. minima</i></th></tr></thead>
+    <tbody>
+     <tr><td>Separación de manchas discales</td><td>1,5–2 veces su diámetro</td><td>menos de la mitad de su diámetro</td></tr>
+     <tr><td>Tamaño de manchas</td><td>medianas</td><td>más grandes</td></tr>
+     <tr><td>Mancha apical</td><td>aleta de tiburón</td><td>semicircular</td></tr>
+     <tr><td>Ápice de la guía del pene</td><td>márgenes curvos que convergen en un ápice angosto</td><td>acampanado</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="card">
+   <div class="ch"><h3><i data-lucide="scale" aria-hidden="true"></i>Tamaño a escala</h3><span>Especies chilenas del género</span></div>
+   <svg id="sizes" class="chart" viewBox="0 0 520 250" role="img" aria-label="Siluetas a escala de cuatro especies chilenas de Eriopis según su longitud"></svg>
+   <p class="small" style="margin:10px 0 0">Siluetas esquemáticas dibujadas a la longitud mínima publicada de cada especie. En <i>E. maricunga</i>, el relleno marca 2,9 mm y el contorno punteado 3,5 mm, el rango de la serie tipo.</p>
+  </div>
+ </div>
+</section>
+
+<section id="conservacion">
+ <div class="sh"><h2>Datos insuficientes por ahora</h2><p>Con criterios de la UICN calificaría preliminarmente como En Peligro (B1a) por su distribución muy restringida. Los autores proponen Datos Insuficientes (DD) como categoría provisoria más adecuada hasta reunir más información.</p></div>
+ <div class="g2">
+  <div class="card">
+   <div class="ch"><h3><i data-lucide="shield-alert" aria-hidden="true"></i>Categoría UICN</h3></div>
+   <div class="iucn" id="iucn"></div>
+   <p class="small iuleg" style="margin:0"><span><i class="sw en"></i>EN · evaluación preliminar (B1a)</span><span><i class="sw dd"></i>DD · propuesta por los autores</span></p>
+  </div>
+  <div class="card">
+   <div class="ch"><h3><i data-lucide="calendar-days" aria-hidden="true"></i>Cronología</h3></div>
+   <svg id="tl" class="chart" viewBox="0 0 520 74" role="img" aria-label="Línea de tiempo de diciembre de 2025 a diciembre de 2026"></svg>
+   <div class="steps" id="steps"></div>
+  </div>
+ </div>
+</section>
+
+<section id="referencia">
+ <div class="sh"><h2>Referencia</h2></div>
+ <div class="g2">
+  <div class="card cite"><span id="citeText">González G, Wallem KP, de la Fuente J, Tello F (2026) A new high-altitude Andean species of <i>Eriopis</i> (Coleoptera, Coccinellidae) from Atacama Region, Chile. Alpine Entomology 10: 185–193. https://doi.org/10.3897/alpento.10.214498</span><br>
+   <button class="btn" id="copy"><i data-lucide="copy" aria-hidden="true"></i>Copiar cita</button> <span id="copied" class="small" style="color:#cbd9d9" aria-live="polite"></span></div>
+  <div class="card">
+   <div class="ch"><h3><i data-lucide="library" aria-hidden="true"></i>Fuentes y contexto</h3></div>
+   <p>Hallazgo del proyecto Anillo OASIS (ANID ATE240015), liderado por la Universidad del Desarrollo, que estudia salares y lagunas altoandinas del norte de Chile. Participaron la Universidad de Atacama, a través de su Laboratorio de Entomología, y la Sociedad Chilena de Entomología.</p>
+   <div class="links"><a href="https://doi.org/10.3897/alpento.10.214498">Artículo original en Alpine Entomology<i data-lucide="external-link" aria-hidden="true"></i></a><a href="https://www.udd.cl/noticias/2026/12/04/investigadores-descubren-nueva-especie-de-chinita-en-la-cordillera-de-la-region-de-atacama/">Comunicado de la Universidad del Desarrollo<i data-lucide="external-link" aria-hidden="true"></i></a></div>
+  </div>
+ </div>
+ <p class="ia"><i data-lucide="sparkles" aria-hidden="true"></i><b>Contenido elaborado con apoyo de inteligencia artificial.</b> El modelo 3D es una reconstrucción ilustrativa basada en la descripción y las medidas publicadas, no un escaneo del ejemplar. Los datos fueron contrastados con el artículo original y deben ser revisados por un responsable antes de su publicación.</p>
+</section>
+
+<div class="foot"><span><b>Universidad de Atacama</b> · Catálogo entomológico · Laboratorio de Entomología</span><span>Ficha: <i>Eriopis maricunga</i> González &amp; Tello, 2026 · Insecta, Coleoptera, Coccinellidae</span></div>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.94.0/dist/umd/lucide.min.js"></script>
+<script>
+const BORDER=[[-68.485,-25.836],[-68.417,-26.093],[-68.41,-26.144],[-68.42,-26.179],[-68.546,-26.269],[-68.575,-26.304],[-68.586,-26.338],[-68.593,-26.378],[-68.597,-26.458],[-68.586,-26.508],[-68.572,-26.551],[-68.543,-26.589],[-68.51,-26.628],[-68.32,-26.87],[-68.305,-26.898],[-68.302,-26.927],[-68.309,-26.944],[-68.323,-26.981],[-68.33,-27],[-68.33,-27.012],[-68.327,-27.037],[-68.33,-27.045],[-68.338,-27.045],[-68.366,-27.044],[-68.377,-27.044],[-68.42,-27.062],[-68.442,-27.067],[-68.492,-27.069],[-68.518,-27.077],[-68.539,-27.091],[-68.557,-27.108],[-68.568,-27.13],[-68.575,-27.15],[-68.586,-27.164],[-68.611,-27.165],[-68.651,-27.152],[-68.683,-27.126],[-68.719,-27.106],[-68.766,-27.104],[-68.802,-27.113],[-68.813,-27.12],[-68.827,-27.137],[-68.87,-27.199],[-68.881,-27.221],[-68.881,-27.24],[-68.878,-27.278],[-68.881,-27.295],[-68.932,-27.395],[-68.942,-27.408],[-68.957,-27.42],[-68.993,-27.437],[-69.011,-27.449],[-69.018,-27.461],[-69.022,-27.473],[-69.022,-27.486],[-69.014,-27.5],[-69.018,-27.525],[-69.029,-27.552],[-69.054,-27.599],[-69.061,-27.609],[-69.086,-27.63],[-69.094,-27.64],[-69.094,-27.657],[-69.086,-27.668],[-69.079,-27.682],[-69.076,-27.695],[-69.083,-27.704],[-69.108,-27.716],[-69.119,-27.723],[-69.126,-27.734],[-69.133,-27.773],[-69.173,-27.923],[-69.191,-27.952],[-69.216,-27.969],[-69.274,-27.983],[-69.292,-27.989],[-69.302,-27.999],[-69.313,-28.015],[-69.313,-28.023],[-69.31,-28.03],[-69.313,-28.037],[-69.331,-28.052],[-69.367,-28.131],[-69.389,-28.162],[-69.41,-28.202],[-69.421,-28.212],[-69.436,-28.209],[-69.457,-28.195],[-69.475,-28.189],[-69.49,-28.199],[-69.5,-28.251],[-69.511,-28.268],[-69.554,-28.319],[-69.608,-28.356],[-69.652,-28.398]];
+const CHILE=[[-69.51,-17.51],[-69.32,-17.95],[-69.17,-18.02],[-69.13,-18.11],[-69.08,-18.33],[-69.01,-18.69],[-68.95,-18.89],[-68.85,-19.09],[-68.46,-19.41],[-68.69,-19.7],[-68.55,-19.86],[-68.58,-20.03],[-68.79,-20.13],[-68.76,-20.36],[-68.51,-20.6],[-68.51,-20.94],[-68.13,-21.71],[-67.96,-22.1],[-67.95,-22.31],[-67.89,-22.79],[-67.55,-22.89],[-67.25,-23.73],[-67.5,-24.09],[-68.21,-24.37],[-68.38,-24.49],[-68.51,-24.63],[-68.52,-24.89],[-68.46,-24.94],[-68.39,-25.08],[-68.49,-25.16],[-68.55,-25.57],[-68.49,-25.84],[-68.59,-26.51],[-68.33,-27],[-68.49,-27.07],[-68.68,-27.13],[-68.88,-27.28],[-69.02,-27.49],[-69.09,-27.67],[-69.19,-27.95],[-69.33,-28.05],[-69.5,-28.25],[-69.68,-28.58],[-69.73,-28.79],[-69.8,-28.94],[-69.89,-29.14],[-69.99,-29.21],[-70.03,-29.28],[-70,-29.48],[-69.91,-29.81],[-69.88,-30.1],[-69.9,-30.26],[-70.15,-30.35],[-70.22,-30.52],[-70.28,-30.74],[-70.27,-31.02],[-70.41,-31.15],[-70.54,-31.21],[-70.58,-31.43],[-70.49,-31.77],[-70.27,-31.91],[-70.31,-32.05],[-70.36,-32.11],[-70.33,-32.22],[-70.24,-32.33],[-70.14,-32.57],[-70.09,-32.82],[-70.04,-32.99],[-70.11,-33.15],[-69.9,-33.24],[-69.83,-33.46],[-69.87,-33.58],[-69.91,-33.77],[-69.86,-33.99],[-69.83,-34.23],[-70.04,-34.28],[-70.13,-34.47],[-70.31,-34.74],[-70.37,-35.1],[-70.44,-35.37],[-70.41,-35.59],[-70.41,-35.91],[-70.38,-36.03],[-70.47,-36.16],[-70.61,-36.19],[-70.71,-36.28],[-70.71,-36.4],[-70.92,-36.42],[-71.06,-36.52],[-71.15,-36.69],[-71.19,-36.86],[-71.17,-36.92],[-71.19,-36.99],[-71.15,-37.18],[-71.13,-37.43],[-71.13,-37.59],[-71.09,-37.94],[-71.01,-38.09],[-71.02,-38.23],[-70.85,-38.6],[-70.88,-38.69],[-71.14,-38.79],[-71.42,-38.93],[-71.48,-39.38],[-71.5,-39.6],[-71.68,-39.57],[-71.71,-39.73],[-71.62,-39.91],[-71.67,-40.06],[-71.8,-40.13],[-71.8,-40.24],[-71.7,-40.28],[-71.74,-40.42],[-71.85,-40.58],[-71.85,-40.94],[-71.87,-41.17],[-71.89,-41.41],[-71.86,-41.56],[-71.86,-41.79],[-71.76,-42.01],[-71.89,-42.15],[-72.05,-42.17],[-72.08,-42.42],[-72.15,-42.6],[-72.12,-42.9],[-71.75,-43.17],[-71.75,-43.29],[-71.91,-43.37],[-71.96,-43.44],[-71.86,-43.5],[-71.78,-43.56],[-71.74,-43.7],[-71.75,-43.77],[-71.71,-43.86],[-71.84,-44.15],[-71.81,-44.33],[-71.64,-44.4],[-71.16,-44.5],[-71.2,-44.59],[-71.34,-44.8],[-71.79,-44.76],[-72.09,-44.78],[-71.89,-44.95],[-71.66,-44.98],[-71.36,-45.21],[-71.51,-45.41],[-71.67,-45.52],[-71.76,-45.61],[-71.8,-45.72],[-71.76,-45.85],[-71.74,-46.07],[-71.91,-46.16],[-71.75,-46.39],[-71.78,-46.74],[-71.94,-46.83],[-71.96,-46.96],[-71.87,-47.14],[-72.05,-47.22],[-72.19,-47.42],[-72.34,-47.49],[-72.47,-47.78],[-72.42,-48.01],[-72.31,-48.21],[-72.34,-48.34],[-72.58,-48.45],[-72.74,-48.91],[-73.09,-49.1],[-73.1,-49.27],[-73.47,-49.39],[-73.59,-49.53],[-73.55,-49.68],[-73.54,-49.88],[-73.48,-50.02],[-73.28,-50.33],[-73.2,-50.63],[-72.94,-50.69],[-72.51,-50.6],[-72.34,-50.76],[-72.34,-51.04],[-72.26,-51.23],[-72.34,-51.42],[-72.43,-51.58],[-72.19,-51.72],[-71.92,-51.99],[-70.03,-52.01],[-68.62,-52.26],[-68.56,-52.34],[-69.13,-52.21],[-69.48,-52.29],[-69.62,-52.49],[-69.87,-52.5],[-70.27,-52.64],[-70.55,-52.7],[-70.57,-52.7],[-70.72,-52.71],[-70.85,-52.72],[-70.8,-52.77],[-70.81,-52.82],[-70.89,-52.91],[-70.87,-53.06],[-70.99,-53.38],[-70.97,-53.67],[-71.34,-53.88],[-71.84,-53.75],[-71.96,-53.71],[-72.05,-53.71],[-72.29,-53.57],[-72.45,-53.42],[-72.41,-53.31],[-72.08,-53.33],[-72.17,-53.41],[-72.06,-53.39],[-71.97,-53.22],[-71.82,-53.34],[-71.87,-53.49],[-71.98,-53.56],[-71.75,-53.45],[-71.74,-53.22],[-71.57,-53.16],[-71.32,-53.09],[-71.24,-52.96],[-71.31,-52.81],[-71.4,-52.83],[-71.53,-52.87],[-71.86,-53],[-72.09,-53.13],[-72.2,-53.05],[-72.27,-53.07],[-72.52,-53.08],[-72.21,-53.16],[-72.32,-53.18],[-72.45,-53.2],[-72.5,-53.23],[-72.5,-53.27],[-72.63,-53.34],[-72.54,-53.42],[-72.53,-53.54],[-72.66,-53.47],[-72.77,-53.42],[-72.87,-53.37],[-73.27,-53.18],[-72.94,-53.17],[-72.75,-53.24],[-72.71,-53.29],[-72.78,-53.19],[-72.65,-53.15],[-72.73,-53.12],[-72.89,-53.06],[-72.92,-53.01],[-72.93,-52.89],[-72.76,-52.77],[-72.65,-52.8],[-72.56,-52.8],[-72.47,-52.81],[-72.4,-52.78],[-72.25,-52.69],[-72.04,-52.67],[-71.63,-52.68],[-71.69,-52.56],[-72.07,-52.54],[-72.36,-52.56],[-72.41,-52.65],[-72.54,-52.58],[-72.42,-52.5],[-72.56,-52.55],[-72.78,-52.54],[-72.86,-52.54],[-72.92,-52.64],[-72.8,-52.62],[-72.76,-52.73],[-72.94,-52.8],[-72.96,-52.96],[-73.11,-53.1],[-73.16,-53.02],[-73.19,-53.1],[-73.38,-53.02],[-73.38,-52.99],[-73.35,-52.95],[-73.26,-52.96],[-73.21,-52.89],[-73.38,-52.85],[-73.45,-52.81],[-73.32,-52.8],[-73.25,-52.77],[-73.3,-52.72],[-73.22,-52.65],[-73.02,-52.56],[-73.11,-52.51],[-72.89,-52.52],[-73.12,-52.49],[-73.19,-52.48],[-73.19,-52.59],[-73.33,-52.63],[-73.36,-52.59],[-73.38,-52.63],[-73.49,-52.66],[-73.62,-52.73],[-73.7,-52.72],[-73.67,-52.64],[-73.62,-52.56],[-73.58,-52.56],[-73.58,-52.5],[-73.53,-52.41],[-73.63,-52.37],[-73.57,-52.33],[-73.58,-52.21],[-73.68,-52.15],[-73.64,-52.1],[-73.51,-52.19],[-73.39,-52.19],[-73.21,-52.12],[-73.02,-52.06],[-73,-52.15],[-73.08,-52.21],[-72.92,-52.23],[-72.83,-52.23],[-72.75,-52.06],[-72.91,-52.19],[-72.92,-52.05],[-72.85,-51.95],[-72.72,-52.04],[-72.63,-52.11],[-72.55,-52.18],[-72.57,-52.31],[-72.69,-52.33],[-72.8,-52.39],[-72.92,-52.45],[-72.59,-52.43],[-72.64,-52.4],[-72.47,-52.22],[-72.66,-51.96],[-72.58,-51.95],[-72.47,-51.9],[-72.56,-51.7],[-72.83,-51.57],[-72.95,-51.51],[-73.12,-51.44],[-73.16,-51.49],[-73.05,-51.55],[-73.02,-51.55],[-72.86,-51.6],[-72.69,-51.7],[-72.55,-51.74],[-72.72,-51.84],[-72.83,-51.77],[-72.99,-51.76],[-73.05,-51.7],[-73.23,-51.63],[-73.23,-51.67],[-73,-51.79],[-73.08,-51.76],[-73.21,-51.88],[-73.01,-51.83],[-73.13,-51.93],[-73.22,-52.09],[-73.3,-51.83],[-73.34,-51.75],[-73.34,-52.15],[-73.56,-52.04],[-73.59,-51.93],[-73.54,-51.88],[-73.4,-52.02],[-73.48,-51.89],[-73.55,-51.79],[-73.55,-51.72],[-73.65,-51.69],[-73.76,-51.74],[-73.78,-51.64],[-73.9,-51.63],[-73.83,-51.55],[-73.91,-51.47],[-73.87,-51.38],[-73.69,-51.49],[-73.64,-51.54],[-73.6,-51.43],[-73.72,-51.29],[-73.78,-51.22],[-73.69,-51.28],[-73.71,-51.19],[-73.74,-51.14],[-73.78,-51.17],[-73.98,-51.15],[-74.05,-51.21],[-74.15,-51.06],[-74.09,-50.96],[-74.22,-50.96],[-73.95,-50.89],[-73.79,-50.93],[-73.87,-50.83],[-73.74,-50.82],[-73.78,-50.7],[-73.62,-50.64],[-73.52,-50.68],[-73.57,-50.62],[-73.7,-50.51],[-73.65,-50.47],[-73.78,-50.59],[-73.81,-50.72],[-73.94,-50.83],[-74.06,-50.71],[-74.18,-50.67],[-74.26,-50.54],[-74.18,-50.51],[-74.13,-50.52],[-73.94,-50.54],[-74.02,-50.47],[-74.1,-50.45],[-74.05,-50.37],[-74.11,-50.39],[-74.31,-50.38],[-74.31,-50.27],[-74.46,-50.33],[-74.48,-50.25],[-74.57,-50.23],[-74.66,-50.21],[-74.6,-50.11],[-74.49,-50.12],[-74.46,-50.1],[-74.31,-50.17],[-74.21,-50.21],[-73.91,-50.3],[-74.03,-50.2],[-74.19,-50.19],[-74.3,-50.06],[-74.3,-49.95],[-74.11,-50],[-73.92,-50.04],[-74.01,-49.99],[-73.91,-49.86],[-74,-49.94],[-74.29,-49.89],[-74.28,-49.79],[-74.08,-49.73],[-74.29,-49.74],[-74.23,-49.57],[-74.03,-49.59],[-73.93,-49.58],[-73.8,-49.7],[-73.69,-49.72],[-73.81,-49.66],[-73.87,-49.54],[-74.11,-49.44],[-74.03,-49.27],[-73.85,-49.34],[-73.98,-49.16],[-73.9,-49.03],[-74.03,-49.02],[-74.05,-49.1],[-74.17,-49.2],[-74.15,-49.26],[-74.16,-49.35],[-74.31,-49.48],[-74.43,-49.37],[-74.41,-49.14],[-74.45,-49.08],[-74.4,-48.97],[-74.43,-48.9],[-74.44,-48.79],[-74.34,-48.74],[-74.07,-48.74],[-74.33,-48.71],[-74.33,-48.68],[-74.4,-48.61],[-74.22,-48.49],[-74.04,-48.56],[-74.02,-48.53],[-73.91,-48.4],[-74.09,-48.39],[-74.21,-48.33],[-74.27,-48.33],[-74.31,-48.24],[-74.51,-48.09],[-74.57,-48.07],[-74.57,-47.99],[-74.37,-48.01],[-74.27,-48.19],[-74.17,-48.22],[-74.23,-48.16],[-74.25,-48.12],[-74.33,-48],[-74.02,-48.03],[-73.88,-48.03],[-73.87,-48.07],[-73.76,-48.03],[-73.75,-48.08],[-73.59,-48.16],[-73.5,-48.18],[-73.29,-48.16],[-73.31,-48.13],[-73.53,-48.08],[-73.63,-47.96],[-73.55,-47.95],[-73.24,-48.01],[-73.53,-47.93],[-73.55,-47.89],[-73.55,-47.81],[-73.67,-47.65],[-73.69,-47.55],[-73.76,-47.58],[-73.77,-47.77],[-73.95,-47.84],[-74.07,-47.77],[-74.39,-47.76],[-74.54,-47.77],[-74.73,-47.71],[-74.58,-47.67],[-74.63,-47.62],[-74.5,-47.6],[-74.4,-47.62],[-74.45,-47.67],[-74.32,-47.7],[-74.27,-47.66],[-74.19,-47.62],[-74.09,-47.61],[-74.06,-47.53],[-74.21,-47.58],[-74.33,-47.59],[-74.44,-47.47],[-74.46,-47.42],[-74.48,-47.38],[-74.31,-47.22],[-74.23,-47.24],[-74.16,-47.28],[-74.13,-47.29],[-74.05,-47.19],[-73.97,-47.23],[-73.95,-47.02],[-74.21,-46.89],[-74.13,-46.84],[-74.27,-46.83],[-74.3,-46.78],[-74.44,-46.77],[-74.5,-46.8],[-74.65,-46.81],[-74.45,-46.86],[-74.71,-46.85],[-74.84,-46.78],[-75,-46.75],[-75.03,-46.58],[-74.94,-46.47],[-75.2,-46.63],[-75.34,-46.65],[-75.44,-46.65],[-75.6,-46.73],[-75.46,-46.7],[-75.48,-46.77],[-75.35,-46.86],[-75.55,-46.95],[-75.65,-46.87],[-75.67,-46.62],[-75.53,-46.55],[-75.43,-46.48],[-75.34,-46.39],[-75.21,-46.34],[-75.15,-46.32],[-75.12,-46.28],[-75.05,-46.21],[-74.93,-46.19],[-74.78,-46.21],[-74.82,-46.14],[-74.71,-46.02],[-74.72,-45.98],[-74.61,-45.85],[-74.52,-45.9],[-74.46,-45.93],[-74.46,-46.02],[-74.42,-45.95],[-74.45,-45.84],[-74.33,-45.81],[-74.16,-45.8],[-74.12,-45.9],[-74.08,-45.98],[-74.1,-46.08],[-74.07,-46.01],[-73.97,-46.06],[-74.34,-46.25],[-74.41,-46.24],[-74.04,-46.2],[-74.01,-46.29],[-73.95,-46.23],[-73.9,-46.14],[-73.8,-46.36],[-73.96,-46.57],[-73.79,-46.5],[-73.75,-46.49],[-73.58,-46.31],[-73.54,-46.23],[-73.36,-46.02],[-73.6,-46.25],[-73.63,-46.13],[-73.66,-45.98],[-73.54,-45.87],[-73.2,-45.68],[-73.33,-45.62],[-73.51,-45.73],[-73.54,-45.54],[-73.41,-45.45],[-73.33,-45.34],[-73.23,-45.3],[-73.1,-45.4],[-72.84,-45.43],[-72.92,-45.41],[-73.33,-45.28],[-73.45,-45.2],[-73.33,-45.11],[-73.41,-45.03],[-73.19,-44.95],[-72.96,-44.86],[-72.71,-44.72],[-72.68,-44.54],[-72.61,-44.37],[-72.66,-44.44],[-72.77,-44.44],[-72.92,-44.33],[-73.19,-44.24],[-73.15,-44.18],[-73.28,-44.11],[-73.2,-44.06],[-73.12,-44.06],[-73.07,-43.91],[-73.01,-43.77],[-72.9,-43.78],[-72.84,-43.78],[-72.86,-43.7],[-72.95,-43.76],[-73.05,-43.72],[-72.92,-43.59],[-73.11,-43.44],[-72.91,-43.22],[-72.82,-43.01],[-72.75,-42.98],[-72.86,-42.74],[-72.87,-42.62],[-72.67,-42.51],[-72.58,-42.52],[-72.75,-42.38],[-72.81,-42.24],[-72.43,-42.46],[-72.46,-42.26],[-72.45,-42.16],[-72.46,-41.99],[-72.63,-42.02],[-72.83,-41.97],[-72.89,-41.92],[-72.82,-41.86],[-72.59,-41.73],[-72.42,-41.69],[-72.34,-41.61],[-72.33,-41.49],[-72.33,-41.42],[-72.46,-41.67],[-72.68,-41.67],[-72.82,-41.51],[-72.93,-41.49],[-73.1,-41.57],[-73.1,-41.62],[-73.1,-41.71],[-73.43,-41.78],[-73.51,-41.8],[-73.7,-41.68],[-73.54,-41.59],[-73.65,-41.59],[-73.77,-41.56],[-73.8,-41.52],[-73.9,-41.18],[-73.95,-40.97],[-73.89,-40.88],[-73.81,-40.71],[-73.73,-40.54],[-73.78,-40.42],[-73.74,-40.23],[-73.73,-40.18],[-73.66,-40.11],[-73.67,-39.93],[-73.47,-39.84],[-73.39,-39.91],[-73.38,-39.74],[-73.3,-39.58],[-73.24,-39.49],[-73.23,-39.36],[-73.23,-39.21],[-73.44,-38.73],[-73.5,-38.57],[-73.53,-38.33],[-73.49,-38.23],[-73.65,-37.74],[-73.68,-37.58],[-73.67,-37.36],[-73.59,-37.15],[-73.46,-37.22],[-73.32,-37.22],[-73.18,-36.98],[-73.19,-36.75],[-73.13,-36.65],[-73.02,-36.72],[-72.96,-36.62],[-72.97,-36.51],[-72.9,-36.44],[-72.82,-36.27],[-72.82,-36.08],[-72.78,-35.95],[-72.65,-35.61],[-72.49,-35.39],[-72.41,-35.25],[-72.19,-34.89],[-72.06,-34.68],[-72.01,-34.38],[-72.02,-34.14],[-71.9,-33.97],[-71.78,-33.76],[-71.65,-33.61],[-71.7,-33.38],[-71.7,-33.27],[-71.68,-33.06],[-71.57,-33.01],[-71.52,-32.9],[-71.51,-32.77],[-71.45,-32.6],[-71.42,-32.4],[-71.47,-32.32],[-71.54,-32.15],[-71.52,-31.91],[-71.52,-31.78],[-71.65,-31.07],[-71.69,-30.84],[-71.7,-30.49],[-71.59,-30.29],[-71.49,-30.24],[-71.38,-30.12],[-71.38,-29.98],[-71.35,-29.93],[-71.29,-29.84],[-71.32,-29.68],[-71.34,-29.52],[-71.34,-29.38],[-71.49,-29.14],[-71.5,-29.08],[-71.52,-28.98],[-71.37,-28.74],[-71.31,-28.57],[-71.24,-28.47],[-71.19,-28.29],[-71.16,-28.07],[-71.1,-27.87],[-71.06,-27.74],[-70.97,-27.66],[-70.92,-27.54],[-70.93,-27.3],[-70.96,-27.16],[-70.89,-27.13],[-70.85,-27.06],[-70.81,-27.01],[-70.82,-26.87],[-70.75,-26.7],[-70.71,-26.49],[-70.69,-26.38],[-70.66,-26.22],[-70.65,-26.06],[-70.71,-25.84],[-70.69,-25.69],[-70.65,-25.53],[-70.53,-25.46],[-70.45,-25.33],[-70.5,-25.1],[-70.52,-24.92],[-70.58,-24.65],[-70.58,-24.52],[-70.56,-24.37],[-70.53,-24.28],[-70.51,-24.12],[-70.51,-23.87],[-70.4,-23.65],[-70.52,-23.5],[-70.62,-23.46],[-70.59,-23.33],[-70.57,-23.13],[-70.49,-23.03],[-70.4,-23.07],[-70.31,-22.93],[-70.3,-22.75],[-70.27,-22.62],[-70.24,-22.48],[-70.21,-22.08],[-70.19,-21.99],[-70.15,-21.86],[-70.11,-21.61],[-70.08,-21.49],[-70.09,-21.34],[-70.08,-21.23],[-70.13,-21.13],[-70.17,-21],[-70.16,-20.86],[-70.21,-20.74],[-70.2,-20.54],[-70.19,-20.37],[-70.16,-20.2],[-70.12,-20.07],[-70.14,-19.92],[-70.17,-19.66],[-70.2,-19.55],[-70.26,-19.32],[-70.27,-19.18],[-70.31,-18.97],[-70.34,-18.7],[-70.32,-18.52],[-70.35,-18.38],[-70.06,-18.28],[-69.78,-17.98],[-69.86,-17.73]];
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=n=>n.toFixed(1).replace('.',',');
+
+/* Ficha rápida */
+const KV=[['Longitud total','2,9–3,5 mm','Rango medido en la serie tipo'],['Altitud','3.700–4.350 m','Tres lagunas salinas'],['Vuelo','No vuela','Alas posteriores reducidas'],['Serie tipo','41 ejemplares','Holotipo ♂ y 40 paratipos'],['Distribución','Endémica de Chile','Provincia de Copiapó, Región de Atacama'],['Estado UICN','DD propuesto','EN (B1a) en evaluación preliminar']];
+const KVI=['ruler','mountain','plane-off','layers','map-pin','shield-alert'];
+$('kv').innerHTML=KV.map(([k,v,s],i)=>`<div class="kv"><i data-lucide="${KVI[i]}" aria-hidden="true"></i><span>${k}</span><b>${v}</b><small>${s}</small></div>`).join('');
+
+/* Taxonomía */
+const TAX=[['Reino','Animalia'],['Filo','Arthropoda'],['Clase','Insecta'],['Orden','Coleoptera'],['Familia','Coccinellidae'],['Subfamilia','Coccinellinae'],['Género','Eriopis Mulsant, 1850'],['Especie','E. maricunga']];
+/* Íconos alusivos: animal, patas articuladas, insecto, élitros (estuche), mancha, ramas del árbol, especie nueva */
+const TAXI=['paw-print','footprints','bug','shield-half','circle-dot','network','git-branch','sparkle'];
+$('tax').innerHTML=TAX.map(([k,v],i)=>`<div><span class="tt"><small>${k}</small><i data-lucide="${TAXI[i]}" aria-hidden="true"></i></span><b>${/Eriopis|E\. /.test(v)?v.replace(/(Eriopis|E\. maricunga)/,'<i>$1</i>'):v}</b></div>`).join('');
+
+/* Tooltip compartido de los gráficos: cualquier elemento con data-tip */
+const tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.classList.remove('on');return;}tip.innerHTML=t.dataset.tip;tip.classList.add('on');});
+document.addEventListener('pointermove',e=>{if(!tip.classList.contains('on'))return;const w=tip.offsetWidth;let x=e.clientX+14;if(x+w>innerWidth-8)x=e.clientX-w-14;tip.style.left=x+'px';tip.style.top=(e.clientY+16)+'px';});
+document.addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});
+const fm=n=>n.toLocaleString('es-CL');
+
+/* Silueta dorsal esquemática (largo total 240 unidades, ancho 135), compartida por morfometría y tamaños */
+const BODY=(cx,y0)=>{const yE=y0+60;return `<ellipse cx="${cx}" cy="${y0+12}" rx="24" ry="12"/><ellipse cx="${cx}" cy="${yE+80}" rx="67.5" ry="100"/><path d="M${cx-30} ${y0+6}Q${cx} ${y0+16} ${cx+30} ${y0+6}L${cx+40} ${y0+14}Q${cx+46} ${y0+40} ${cx+45} ${y0+60}L${cx-45} ${y0+60}Q${cx-46} ${y0+40} ${cx-40} ${y0+14}Z"/><path d="M${cx} ${yE}V${yE+178}" fill="none"/>`;};
+
+/* Morfometría */
+const M=[['TL','Longitud total',2.9,3.5],['PL','Largo pronoto',0.7,0.9],['PW','Ancho pronoto',1.1,1.3],['EL','Largo élitros',2.2,2.6],['EW','Ancho élitros',1.6,2.0],['MH','Altura máx.',0.8,0.9]];
+const MR=k=>{const m=M.find(x=>x[0]===k);return f(m[2])+'–'+f(m[3]);};
+const MT=k=>{const m=M.find(x=>x[0]===k);return `<b>${k}</b> · ${m[1]}<br>${f(m[2])}–${f(m[3])} mm`;};
+{const cx=150,y0=52,yE=y0+60,X=cx+86,Lx=cx-90;
+ const dim=(k,body)=>`<g class="dim" data-k="${k}" data-tip="${MT(k)}">${body}</g>`;
+ const lab=(x,y,k,anc)=>`<text x="${x}" y="${y}" text-anchor="${anc}">${k}<tspan class="val" x="${x}" dy="15">${MR(k)}</tspan></text>`;
+ let g=`<g class="bug" fill="var(--salt)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round">${BODY(cx,y0)}</g>`;
+ g+=dim('TL',`<line class="ext" x1="${cx-22}" y1="${y0}" x2="${Lx-5}" y2="${y0}"/><line class="ext" x1="${cx-8}" y1="${y0+240}" x2="${Lx-5}" y2="${y0+240}"/><line x1="${Lx}" y1="${y0}" x2="${Lx}" y2="${y0+240}"/><line x1="${Lx-5}" y1="${y0}" x2="${Lx+5}" y2="${y0}"/><line x1="${Lx-5}" y1="${y0+240}" x2="${Lx+5}" y2="${y0+240}"/>${lab(Lx-8,y0+116,'TL','end')}<rect x="${Lx-60}" y="${y0}" width="66" height="240" fill="transparent"/>`);
+ g+=dim('PL',`<line class="ext" x1="${cx+44}" y1="${y0+8}" x2="${X+5}" y2="${y0+8}"/><line class="ext" x1="${cx+47}" y1="${y0+60}" x2="${X+5}" y2="${y0+60}"/><line x1="${X}" y1="${y0+8}" x2="${X}" y2="${y0+60}"/><line x1="${X-5}" y1="${y0+8}" x2="${X+5}" y2="${y0+8}"/>${lab(X+8,y0+30,'PL','start')}<rect x="${X-4}" y="${y0+4}" width="60" height="54" fill="transparent"/>`);
+ g+=dim('EL',`<line class="ext" x1="${cx+4}" y1="${yE+180}" x2="${X+5}" y2="${yE+180}"/><line x1="${X}" y1="${yE+2}" x2="${X}" y2="${yE+180}"/><line x1="${X-5}" y1="${yE}" x2="${X+5}" y2="${yE}"/><line x1="${X-5}" y1="${yE+180}" x2="${X+5}" y2="${yE+180}"/>${lab(X+8,yE+86,'EL','start')}<rect x="${X-4}" y="${yE+2}" width="60" height="178" fill="transparent"/>`);
+ g+=dim('PW',`<line class="ext" x1="${cx-45}" y1="${y0+56}" x2="${cx-45}" y2="${y0-19}"/><line class="ext" x1="${cx+45}" y1="${y0+56}" x2="${cx+45}" y2="${y0-19}"/><line x1="${cx-45}" y1="${y0-14}" x2="${cx+45}" y2="${y0-14}"/><text x="${cx}" y="${y0-22}" text-anchor="middle">PW <tspan class="val">${MR('PW')}</tspan></text><rect x="${cx-50}" y="${y0-38}" width="100" height="28" fill="transparent"/>`);
+ g+=dim('EW',`<line class="ext" x1="${cx-67.5}" y1="${yE+80}" x2="${cx-67.5}" y2="${yE+203}"/><line class="ext" x1="${cx+67.5}" y1="${yE+80}" x2="${cx+67.5}" y2="${yE+203}"/><line x1="${cx-67.5}" y1="${yE+198}" x2="${cx+67.5}" y2="${yE+198}"/><text x="${cx}" y="${yE+218}" text-anchor="middle">EW <tspan class="val">${MR('EW')}</tspan></text><rect x="${cx-70}" y="${yE+188}" width="140" height="36" fill="transparent"/>`);
+ $('morphsvg').innerHTML=g;}
+$('morpho').innerHTML=M.map(([k,n,a,b])=>`<div role="listitem" data-k="${k}"><b>${k}</b><span>${n}${k==='MH'?' <small>(perfil)</small>':''}</span><em>${f(a)}–${f(b)}</em></div>`).join('');
+{const hl=k=>document.querySelectorAll('#morphsvg .dim,#morpho [data-k]').forEach(el=>el.classList.toggle('on',el.dataset.k===k));
+ ['morphsvg','morpho'].forEach(id=>{const el=$(id);el.addEventListener('pointerover',e=>{const t=e.target.closest('[data-k]');hl(t?t.dataset.k:null);});el.addEventListener('pointerleave',()=>hl(null));});}
+
+/* Altitud: altitud según distancia en línea recta desde Copiapó */
+{const C0=[-70.33,-27.366],km=(lo,la)=>Math.hypot((lo-C0[0])*111.32*Math.cos(27.2*Math.PI/180),(la-C0[1])*110.57);
+ const AX=d=>62+d/200*438,AY=a=>222-a/7500*192;
+ let g='';
+ [0,2000,4000,6000].forEach(a=>{g+=`<line x1="62" x2="500" y1="${AY(a)}" y2="${AY(a)}" stroke="var(--line)" stroke-width="1"/><text x="56" y="${AY(a)+4}" text-anchor="end" font-size="11.5" fill="var(--faint)" font-family="var(--mono)">${fm(a)} m</text>`;});
+ [0,50,100,150,200].forEach(d=>{g+=`<text x="${AX(d)}" y="242" text-anchor="${d===200?'end':'middle'}" font-size="11.5" fill="var(--faint)" font-family="var(--mono)">${d}${d===200?' km':''}</text>`;});
+ g+=`<rect x="62" width="438" y="${AY(4350)}" height="${AY(3700)-AY(4350)}" fill="var(--lag)" fill-opacity=".16"/><line x1="62" x2="500" y1="${AY(4350)}" y2="${AY(4350)}" stroke="var(--lag)" stroke-dasharray="4 3"/><line x1="62" x2="500" y1="${AY(3700)}" y2="${AY(3700)}" stroke="var(--lag)" stroke-dasharray="4 3"/>`;
+ g+=`<text x="70" y="${AY(4350)-6}" font-size="12" fill="var(--mute)">Rango conocido de la especie</text>`;
+ [['Nevado Tres Cruces',-68.79,-27.10,6749,62],['Nevado Ojos del Salado',-68.541,-27.109,6893,36]].forEach(([n,lo,la,a,ty])=>{const x=AX(km(lo,la)),y=AY(a);
+  g+=`<g data-tip="<b>${n}</b><br>${fm(a)} m · ${Math.round(km(lo,la))} km de Copiapó"><path d="M${x-8} ${y+7}L${x} ${y-8}L${x+8} ${y+7}Z" fill="var(--faint)"/><text x="${x-12}" y="${ty}" text-anchor="end" font-size="12" fill="var(--mute)">${n} <tspan font-family="var(--mono)" fill="var(--faint)">${fm(a)} m</tspan></text><rect x="${x-12}" y="${y-12}" width="24" height="24" fill="transparent"/></g>`;});
+ [['Copiapó','390 m',-70.33,-27.366,390,0],['Laguna Santa Rosa','Sur y Mirador · 3.700–3.750 m',-69.163,-27.09,3750,1],['Laguna Verde','4.350 m',-68.5024,-26.8815,4350,1]].forEach(([n,s,lo,la,a,r])=>{const d=km(lo,la),x=AX(d),y=AY(a),c=r?'var(--lag)':'var(--faint)';
+  /* Etiquetas fuera de la franja: Verde encima, Santa Rosa debajo, Copiapó a la derecha */
+  const lx=r?x-12:x+12,an=r?'end':'start',ly=n==='Laguna Verde'?AY(4350)-24:r?AY(3700)+18:y-14;
+  g+=`<g data-tip="<b>${n}</b><br>${s}<br>${Math.round(d)} km de Copiapó"><line x1="${x}" x2="${x}" y1="${AY(0)}" y2="${y}" stroke="${c}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6.5" fill="${c}" stroke="var(--card)" stroke-width="2"/><text x="${lx}" y="${ly}" text-anchor="${an}" font-size="13.5" font-weight="600" fill="var(--ink)">${n}</text><text x="${lx}" y="${ly+15}" text-anchor="${an}" font-size="12" fill="var(--mute)" font-family="var(--mono)">${s}</text><rect x="${x-12}" y="${y-12}" width="24" height="${AY(0)-y+12}" fill="transparent"/></g>`;});
+ g+=`<line x1="62" x2="500" y1="${AY(0)}" y2="${AY(0)}" stroke="var(--faint)" stroke-width="1"/>`;
+ $('alt').innerHTML=g;}
+
+/* Sitios */
+const SITES=[
+ ['Laguna Sur','≈3.750 m · localidad tipo','Bofedal degradado que pasa a vega. Las trampas se ubicaron en un sector rico en juncáceas. Aquí se colectó el holotipo.'],
+ ['Laguna Mirador','≈3.750 m','Mosaico de bofedal, vega y pajonal húmedo. La especie fue más frecuente en el pajonal húmedo, con <i>Cinnagrostis velutina</i>.'],
+ ['Laguna Verde','≈4.350 m','Laguna hipersalina con vegetación escasa, tapetes microbianos con abundantes dípteros, vertientes termales y un bofedal incipiente de <i>Oxychloe andina</i> en su desagüe.']];
+$('sites').innerHTML=SITES.map(([n,a,t])=>`<div class="card site"><h3><i data-lucide="droplets" aria-hidden="true"></i>${n}</h3><div class="m">${a}</div><p>${t}</p></div>`).join('');
+$('plants').innerHTML=['Triglochin concinna','Puccinellia frigida','Zameioscirpus atacamensis','Halerpestes exilis','Cinnagrostis velutina','Oxychloe andina','Juncaceae'].map(p=>`<span${p==='Juncaceae'?' style="font-style:normal"':''}>${p}</span>`).join('');
+
+/* Cronología */
+const STEPS=[['Dic 2025','Se instalan trampas de caída en los humedales',0,[2025,11,1]],['17 ene 2026','Colecta del holotipo en Laguna Sur',1,[2026,0,17]],['31 mar 2026','Último muestreo, paratipos de Laguna Mirador',0,[2026,2,31]],['3 nov 2026','Publicación en Alpine Entomology',1,[2026,10,3]],['4 dic 2026','Anuncio público del hallazgo',0,[2026,11,4]]];
+$('steps').innerHTML=STEPS.map(([d,t,k],i)=>`<div class="${k?'k':''}"><b><span class="num">${i+1}</span>${d}</b><span>${t}</span></div>`).join('');
+{const T0=Date.UTC(2025,11,1),T1=Date.UTC(2026,11,31),TX=t=>16+(t-T0)/(T1-T0)*488,y=46;
+ let g=`<rect x="${TX(T0)}" y="${y-9}" width="${TX(Date.UTC(2026,2,31))-TX(T0)}" height="18" rx="9" fill="var(--lag)" fill-opacity=".16"/><text x="${TX(T0)+4}" y="${y-16}" font-size="11.5" fill="var(--mute)">Temporada de muestreo</text><line x1="16" x2="504" y1="${y}" y2="${y}" stroke="var(--faint)"/>`;
+ 'DEFMAMJJASOND'.split('').forEach((m,i)=>{const x=TX(Date.UTC(2025,11+i,1));g+=`<line x1="${x}" x2="${x}" y1="${y}" y2="${y+4}" stroke="var(--faint)"/><text x="${x+(i<12?TX(Date.UTC(2025,12+i,1))-x:20)/2}" y="${y+22}" text-anchor="middle" font-size="11" fill="var(--faint)" font-family="var(--mono)">${m}</text>`;});
+ STEPS.forEach(([d,t,k,dt],i)=>{const x=TX(Date.UTC(...dt));g+=`<g data-tip="<b>${d}</b><br>${t}"><circle cx="${x}" cy="${y}" r="9.5" fill="${k?'var(--yel)':'var(--card)'}" stroke="${k?'var(--yel)':'var(--ink)'}" stroke-width="1.5"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="600" font-family="var(--mono)" fill="${k?'#16140f':'var(--ink)'}">${i+1}</text><circle cx="${x}" cy="${y}" r="16" fill="transparent"/></g>`;});
+ $('tl').innerHTML=g;}
+
+/* Especies afines: siluetas a escala (40 px por mm) */
+{const SZ=[['E. maricunga',2.9,3.5],['E. lawalawani',3.1],['E. connexa',4.5],['E. chilensis',4.5]],K=40,B=196;
+ const bug=(cx,mm,attrs)=>{const s=mm*K/240;return `<g class="bug" transform="translate(${cx-150*s} ${B-292*s}) scale(${s})" ${attrs}>${BODY(150,52)}</g>`;};
+ let g=`<rect x="16" y="14" width="${K}" height="5" fill="var(--ink)"/><text x="${16+K+8}" y="20" font-size="11.5" fill="var(--mute)" font-family="var(--mono)">1 mm</text><line x1="10" x2="510" y1="${B+0.5}" y2="${B+0.5}" stroke="var(--line)"/>`;
+ SZ.forEach(([n,a,b],i)=>{const cx=65+i*130,me=!!b;
+  g+=`<g data-tip="<i>${n}</i><br>${me?`${f(a)}–${f(b)} mm (serie tipo)`:`desde ≈${f(a)} mm`}">`;
+  if(me)g+=bug(cx,b,'fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 3"');
+  g+=bug(cx,a,me?'fill="var(--yel)" stroke="#16140f" stroke-width="1.5" stroke-linejoin="round"':'fill="var(--faint)" fill-opacity=".35" stroke="var(--mute)" stroke-width="1.3" stroke-linejoin="round"');
+  g+=`<rect x="${cx-60}" y="10" width="120" height="${B}" fill="transparent"/><text x="${cx}" y="${B+22}" text-anchor="middle" font-size="14" font-style="italic" font-weight="${me?600:400}" fill="var(--ink)">${n}</text><text x="${cx}" y="${B+40}" text-anchor="middle" font-size="12" fill="var(--mute)" font-family="var(--mono)">${me?`${f(a)}–${f(b)} mm`:`≈${f(a)} mm`}</text></g>`;});
+ $('sizes').innerHTML=g;}
+
+/* UICN: NE y DD van aparte de la escala de amenaza, como en la gráfica oficial */
+{const IU={NE:'No evaluada',DD:'Datos insuficientes',LC:'Preocupación menor',NT:'Casi amenazada',VU:'Vulnerable',EN:'En peligro',CR:'En peligro crítico',EW:'Extinta en estado silvestre',EX:'Extinta'};
+ const cells=cs=>`<div class="ic" style="--n:${cs.length}">${cs.map(c=>`<div class="${c==='EN'?'en':c==='DD'?'dd':''}" data-tip="<b>${c}</b> · ${IU[c]}${c==='EN'?'<br>Evaluación preliminar (B1a)':c==='DD'?'<br>Propuesta por los autores':''}">${c}</div>`).join('')}</div>`;
+ $('iucn').innerHTML=`<div>${cells(['NE','DD'])}<small>Sin evaluar</small></div><div>${cells(['LC','NT','VU','EN','CR','EW','EX'])}<small>Riesgo de extinción creciente →</small></div>`;}
+
+/* Galería */
+const BUG='<i data-lucide="bug" aria-hidden="true"></i>';
+const LAND='<i data-lucide="mountain-snow" aria-hidden="true"></i>';
+const GAL=[
+ ['Hábitus dorsal del adulto','Vista dorsal de un ejemplar de la serie tipo.',BUG,'habitus.jpg'],
+ ['Hábitus lateral','Muestra el perfil convexo y la coloración de las epipleuras.',BUG],
+ ['Variación del patrón dorsal','Comparación de varios ejemplares de la serie tipo.',BUG],
+ ['Larvas','Cuarto (k), segundo (l) y primer estadio (m). Escala 1,0 mm.',BUG,'larvas.jpg'],
+ ['Pajonal húmedo de Laguna Mirador','Microhábitat donde la especie fue más frecuente.',LAND],
+ ['Laguna Verde, 4.350 m','Laguna hipersalina con bofedal incipiente de Oxychloe andina.',LAND,'laguna-verde.jpg','Foto: autoría y licencia por confirmar']];
+const gal=$('gal');
+const CR='Foto: González et al. (2026), Alpine Entomology · CC BY 4.0';
+/* Fotos del artículo (fondo blanco) se muestran completas; los paisajes llenan el recuadro */
+gal.innerHTML=GAL.map(([t,d,ic,src,cr],i)=>src?`<figure><div class="ph has${cr?'':' photo'}" id="ph${i}"><img src="${src}" alt="${t}: ${d}" loading="lazy"></div><figcaption><b>${t}</b><span>${d}</span><span class="cr">${cr||CR}</span></figcaption></figure>`:`<figure><div class="ph" id="ph${i}">${ic}</div><figcaption><b>${t}</b><span>${d}</span><span class="cr">Imagen pendiente</span></figcaption></figure>`).join('');
+const openLB=im=>{$('lbimg').src=im.src;$('lbimg').alt=im.alt;$('lbcap').textContent=im.alt;$('lb').showModal();};
+gal.addEventListener('click',e=>{const im=e.target.closest('.ph img');if(im)openLB(im);});
+$('habBtn').addEventListener('click',()=>openLB($('habBtn').querySelector('img')));
+$('lbx').addEventListener('click',()=>$('lb').close());
+
+/* Copiar cita */
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('citeText').textContent);$('copied').textContent='Copiada';}catch(e){$('copied').textContent='Seleccione el texto para copiarlo';}});
+
+/* Lotes de material tipo */
+const SITE={sur:['Laguna Sur',-69.163629,-27.092240],mir:['Laguna Mirador',-69.162802,-27.086163],ver:['Laguna Verde',-68.502439,-26.881517]};
+const LOTS=[
+ {cat:'Holotipo',n:'1 ♂',loc:'Laguna Sur, P.N. Nevado de Tres Cruces',xy:'−27,092240; −69,163629',d:'17.I.2026',dep:'MNNC',s:['sur'],st:'Localidad tipo',k:'h'},
+ {cat:'Paratipos',n:'21',loc:'Laguna Sur',xy:'−27,092240; −69,163629',d:'17.I.2026',dep:'MNNC, CEUDA',s:['sur'],det:'4 ♀, 17 sin sexar'},
+ {cat:'Paratipos',n:'14',loc:'Laguna Mirador',xy:'−27,086163; −69,162802',d:'31.III.2026',dep:'MNNC, VMDC',s:['mir'],det:'14 sin sexar'},
+ {cat:'Paratipos',n:'5',loc:'Laguna Verde, Copiapó',xy:'−26,881517; −68,502439',d:'17.I.2026',dep:'MNNC, CEUDA',s:['ver'],det:'4 ♂, 1 ♀'},
+ {cat:'Otro material',n:'11',loc:'Laguna Sur y Laguna Verde',xy:'',d:'17.I.2026',dep:'CEUDA',s:['sur','ver'],det:'11 adultos (9 y 2)',k:'o'},
+ {cat:'Larvas',n:'I·III·IV',loc:'Laguna Mirador y Laguna Sur',xy:'',d:'2026',dep:'',s:['mir','sur'],det:'Estadios I, III y IV',k:'o'}];
+let sel=0;
+$('lots').innerHTML=LOTS.map((l,i)=>`<button class="lot" data-i="${i}" aria-pressed="${i===sel}"><span class="t"><span>${l.cat}</span><span>${l.n}</span></span><b>${l.loc}</b><span class="m">${l.d}${l.xy?'<br>'+l.xy:''}</span><span class="s ${l.k||''}">${l.st||l.det}${l.dep?' · '+l.dep:''}</span></button>`).join('');
+$('lots').addEventListener('click',e=>{const b=e.target.closest('.lot');if(b)select(+b.dataset.i);});
+
+/* Mapa */
+const svg=$('map'),W=800,H=520,L0=-69.85,L1=-68.05,A0=-26.5,A1=-27.52;
+const P=(lon,lat)=>[+((lon-L0)/(L1-L0)*W).toFixed(1),+((A0-lat)/(A0-A1)*H).toFixed(1)];
+const path=pts=>'M'+pts.map(p=>P(p[0],p[1]).join(',')).join('L');
+const bd=BORDER.filter(p=>p[1]<-26.2&&p[1]>-27.9);
+const arg=path(bd)+'L'+P(-67.5,bd[bd.length-1][1]).join(',')+'L'+P(-67.5,bd[0][1]).join(',')+'Z';
+const SAL=[-69.075,-26.93],[sx,sy]=P(SAL[0],SAL[1]);
+const SHOW={ver:P(SITE.ver[1],SITE.ver[2])};
+{const [x,y]=P(-69.163,-27.09);SHOW.mir=[x-34,y-20];SHOW.sur=[x-34,y+22];}
+const peaks=[['Nevado Ojos del Salado','6.893 m',-68.541,-27.109],['Nevado Tres Cruces','6.749 m',-68.79,-27.10]];
+let base=`<defs><clipPath id="frm"><rect width="${W}" height="${H}"/></clipPath>
+<pattern id="salt" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="var(--line)" stroke-width="1.4"/></pattern></defs>
+<g clip-path="url(#frm)" style="color:var(--ink)">
+<rect width="${W}" height="${H}" fill="var(--salt)"/>
+<path d="${arg}" fill="var(--card)" opacity=".75"/>
+<path d="${path(bd)}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="7 5" opacity=".5"/>
+<text x="${P(-68.22,-26.78)[0]}" y="${P(-68.22,-26.78)[1]}" font-size="18" fill="var(--faint)" text-anchor="middle" letter-spacing="2">ARGENTINA</text>
+<text x="${P(-69.55,-27.42)[0]}" y="${P(-69.55,-27.42)[1]}" font-size="18" fill="var(--faint)" letter-spacing="2">CHILE</text>
+<ellipse cx="${sx}" cy="${sy}" rx="38" ry="74" fill="url(#salt)" stroke="var(--faint)" stroke-width="1" transform="rotate(8 ${sx} ${sy})"/>
+<ellipse cx="${sx}" cy="${sy}" rx="38" ry="74" fill="#fff" opacity=".3" transform="rotate(8 ${sx} ${sy})"/>
+<text x="${sx+46}" y="${sy-24}" font-size="17" fill="var(--ink)">Salar de</text><text x="${sx+46}" y="${sy-3}" font-size="17" font-weight="600" fill="var(--ink)">Maricunga</text>
+<text x="${sx+46}" y="${sy+18}" font-size="15" fill="var(--mute)">da nombre a la especie</text>`;
+peaks.forEach(([n,a,lo,la],i)=>{const [x,y]=P(lo,la),an=i?'end':'start',tx=i?x+4:x-4;base+=`<path d="M${x-9} ${y+7}L${x} ${y-9}L${x+9} ${y+7}Z" fill="var(--faint)"/><text x="${tx}" y="${y+27}" font-size="15" fill="var(--mute)" text-anchor="${an}">${n}</text><text x="${tx}" y="${y+45}" font-size="14" fill="var(--faint)" text-anchor="${an}" font-family="var(--mono)">${a}</text>`;});
+{const [lx,ly]=P(-69.17,-27.075);base+=`<ellipse cx="${lx}" cy="${ly}" rx="9" ry="14" fill="var(--lag)" opacity=".45"/>`;
+ const [vx,vy]=P(-68.47,-26.885);base+=`<ellipse cx="${vx}" cy="${vy}" rx="16" ry="8" fill="var(--lag)" opacity=".45"/>`;}
+{let [ax,ay]=P(-69.163,-27.09);
+ /* Sur y Mirador distan ~700 m (≈3 px): se dibujan separados con línea guía al punto real */
+ const M=SHOW.mir,S=SHOW.sur;
+ base+=`<path d="M${M[0]} ${M[1]}L${ax} ${ay}M${S[0]} ${S[1]}L${ax} ${ay}" stroke="var(--faint)" stroke-width="1.2" fill="none"/><circle cx="${ax}" cy="${ay}" r="2.5" fill="var(--ink)"/>
+<text x="${M[0]-24}" y="${M[1]-30}" text-anchor="end" font-size="17.5" font-weight="600" fill="var(--ink)">Laguna Santa Rosa</text>
+<text x="${M[0]-24}" y="${M[1]+5}" text-anchor="end" font-size="15" fill="var(--mute)">Laguna Mirador</text>
+<text x="${S[0]-24}" y="${S[1]+5}" text-anchor="end" font-size="15" fill="var(--mute)">Laguna Sur ★ holotipo</text>
+<text x="${S[0]-24}" y="${S[1]+25}" text-anchor="end" font-size="14" fill="var(--faint)" font-family="var(--mono)">3.700–3.750 m</text>`;
+ [ax,ay]=P(-68.5024,-26.8815);
+ base+=`<text x="${ax}" y="${ay-42}" text-anchor="middle" font-size="17.5" font-weight="600" fill="var(--ink)">Laguna Verde</text><text x="${ax}" y="${ay-24}" text-anchor="middle" font-size="14" fill="var(--faint)" font-family="var(--mono)">4.350 m</text>`;}
+base+=`<path d="M70 ${P(0,-27.366)[1]}h-48m0 0l9-6m-9 6l9 6" stroke="var(--faint)" stroke-width="1.6" fill="none"/><text x="76" y="${P(0,-27.366)[1]+5}" font-size="15.5" fill="var(--mute)">Copiapó, 120 km</text>`;
+const sk=20/(111.32*Math.cos(27*Math.PI/180))/(L1-L0)*W;
+base+=`<g transform="translate(${W-sk-28} ${H-30})"><rect width="${sk}" height="6" fill="var(--ink)"/><rect width="${sk/2}" height="6" fill="var(--card)" stroke="var(--ink)"/><text y="-7" font-size="14" fill="var(--mute)" font-family="var(--mono)">0</text><text x="${sk}" y="-7" font-size="14" fill="var(--mute)" text-anchor="end" font-family="var(--mono)">20 km</text></g>`;
+base+=`<g transform="translate(${W-34} ${H-80})"><path d="M0 -16L7 8L0 3L-7 8Z" fill="var(--ink)"/><text y="26" font-size="15" text-anchor="middle" fill="var(--mute)">N</text></g>`;
+{const IL0=-76,IL1=-66,IA0=-17.4,IA1=-35,IW=92,IH=168;
+ const Q=(lo,la)=>[((lo-IL0)/(IL1-IL0)*IW).toFixed(1),((IA0-la)/(IA0-IA1)*IH).toFixed(1)];
+ const ch=CHILE.filter(p=>p[1]>-36);const [bx0,by0]=Q(L0,A0),[bx1,by1]=Q(L1,A1);
+ base+=`<g transform="translate(20 20)"><rect x="-6" y="-6" width="${IW+12}" height="${IH+12}" fill="var(--card)" stroke="var(--line)" rx="6"/>
+<svg width="${IW}" height="${IH}" overflow="hidden"><path d="M${ch.map(p=>Q(p[0],p[1]).join(',')).join('L')}Z" fill="var(--faint)" opacity=".55"/>
+<rect x="${bx0}" y="${by0}" width="${bx1-bx0}" height="${by1-by0}" fill="none" stroke="#d19e21" stroke-width="2"/></svg>
+<text x="${IW/2}" y="${IH-8}" font-size="13" text-anchor="middle" fill="var(--mute)">Norte de Chile</text></g>`;}
+
+function drawMap(){
+ const on=new Set(LOTS[sel].s);let g=base;
+ [['ver'],['mir'],['sur']].forEach(([k])=>{const [x,y]=SHOW[k],hot=on.has(k);
+  g+=`<g class="site" data-k="${k}" tabindex="0" role="button" aria-label="${SITE[k][0]}">`;
+  if(hot)g+=`<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  g+=`<circle cx="${x}" cy="${y}" r="16" fill="transparent"/>`;
+  g+= k==='sur'?`<path d="M${x} ${y-11}l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2-6.5-3.4-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="${hot?'#f8ba26':'#d9d3c0'}" stroke="#16140f" stroke-width="1.2"/>`:`<circle cx="${x}" cy="${y}" r="6" fill="${hot?'#f8ba26':'#d9d3c0'}" stroke="#16140f" stroke-width="1.5"/>`;
+  g+='</g>';});
+ svg.innerHTML=g+'</g>';
+ const l=LOTS[sel];
+ $('mapfoot').innerHTML=`<b>${l.cat} · ${l.loc}</b><span class="m">${[l.xy,l.d,l.det||l.n,l.dep].filter(Boolean).join(' · ')}</span>`;
+}
+function select(i){sel=i;document.querySelectorAll('.lot').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));drawMap();}
+const pickSite=k=>{const i=LOTS.findIndex(l=>l.s[0]===k);if(i>=0)select(i);};
+svg.addEventListener('click',e=>{const s=e.target.closest('.site');if(s)pickSite(s.dataset.k);});
+svg.addEventListener('keydown',e=>{const s=e.target.closest('.site');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickSite(s.dataset.k);}});
+drawMap();
+
+/* Caracteres clave → modelo 3D */
+const CHARS=[['Mancha subapical en aleta de tiburón',0,'v-dor',0],['Manchas discales separadas 1,5–2 diámetros',1,'v-dor',0],['Borde amarillo que une las manchas',2,'v-iso',0],['Mancha pronotal anterior en escudo',3,'v-dor',0],['Margen pronotal amarillo',4,'v-iso',0],['Mandíbulas amarillo claro, ápice oscuro',5,'v-fro',0],['Ala posterior vestigial',6,'v-iso',1]];
+$('chars').innerHTML=CHARS.map((c,i)=>`<button data-i="${i}" aria-pressed="false">${c[0]}</button>`).join('');
+const setOpen=want=>{const b=$('t-open');if((b.getAttribute('aria-pressed')==='true')!==!!want)b.click();};
+$('chars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,was=b.getAttribute('aria-pressed')==='true';
+ document.querySelectorAll('#chars button').forEach(x=>x.setAttribute('aria-pressed','false'));
+ if(was){window.bugFocus?.(-1);return;}
+ b.setAttribute('aria-pressed','true');const [,t,v,o]=CHARS[i];
+ if($('t-tags').getAttribute('aria-pressed')!=='true')$('t-tags').click();
+ $(v).click();setOpen(o);window.bugFocus?.(t);});
+$('charReset').addEventListener('click',()=>{document.querySelectorAll('#chars button').forEach(x=>x.setAttribute('aria-pressed','false'));window.bugFocus?.(-1);setOpen(0);});
+
+/* Sección activa en la barra lateral */
+const links=[...document.querySelectorAll('.toc a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const a=links.find(a=>a.classList.contains('on'));if(a&&innerWidth<=900)a.scrollIntoView({block:'nearest',inline:'nearest'});}});},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+
+/* Íconos Lucide (si el CDN no carga, la página funciona igual sin íconos) */
+window.lucide&&lucide.createIcons();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const sbar=document.getElementById('sbar'),stage=document.getElementById('stage'),cv=document.getElementById('c3d'),tagBox=document.getElementById('tags');
+const T=window.THREE;
+if(!T||!T.OrbitControls){document.getElementById('loading').textContent='No se pudo cargar el visor 3D.';}
+else{
+document.getElementById('loading').remove();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=T.sRGBEncoding;
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+const scene=new T.Scene();
+const cam=new T.PerspectiveCamera(32,1,0.1,100);
+cam.position.set(3.6,3.0,4.4);
+const ctl=new T.OrbitControls(cam,cv);
+ctl.enableDamping=true;ctl.dampingFactor=0.08;ctl.minDistance=2.6;ctl.maxDistance=11;ctl.enablePan=false;
+ctl.target.set(0,0.05,0);
+
+scene.add(new T.HemisphereLight(0xffffff,0x8a8f88,0.95));
+const key=new T.DirectionalLight(0xffffff,1.25);key.position.set(3,6,4);scene.add(key);
+const rim=new T.DirectionalLight(0xffffff,0.45);rim.position.set(-4,2.5,-4);scene.add(rim);
+const low=new T.DirectionalLight(0xffe7c0,0.35);low.position.set(0,-5,2);scene.add(low);
+
+/* --- texturas procedurales --- */
+const BLK=[17,15,15],YEL=[244,192,40],ORG=[234,142,28],IVO=[238,230,206],BRN=[62,40,26];
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+function paint(W,H,fn){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),im=x.createImageData(W,H),d=im.data;
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const col=fn((i+.5)/W,(j+.5)/H),k=(j*W+i)*4;d[k]=col[0];d[k+1]=col[1];d[k+2]=col[2];d[k+3]=255;}
+ x.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t;}
+const ell=(u,p,u0,p0,ru,rp)=>((u-u0)/ru)**2+((p-p0)/rp)**2<1;
+
+// élitro: u base→ápice, p sutura→margen
+const SPOTS=[[0.10,0.17,0.048,0.075],[0.11,0.66,0.055,0.13],[0.36,0.24,0.046,0.075],[0.37,0.70,0.05,0.12],[0.61,0.25,0.046,0.075],[0.61,0.70,0.05,0.12]];
+function finTest(u,p){if(p<0.12||p>0.5)return false;const t=(p-0.12)/0.38;const lead=0.845-0.07*Math.pow(t,0.65),trail=0.865+0.07*Math.pow(t,1.7);return u>lead&&u<trail;}
+function elytraCol(u,p){
+ let y=false;
+ if(p>0.955&&u>0.07)y=true;
+ if(u>0.955)y=true;
+ if(!y)for(const s of SPOTS)if(ell(u,p,...s)){y=true;break;}
+ if(!y&&finTest(u,p))y=true;
+ if(y)return mix(YEL,ORG,Math.min(1,u*0.55+(p>0.9?0.15:0)));
+ const sh=p<0.012?0.7:1; return BLK.map(v=>v*sh);
+}
+const elyTex=paint(1024,512,elytraCol);
+
+// pronoto (mapa esférico)
+function sph(u,v){const ph=u*2*Math.PI,th=v*Math.PI;return[-Math.cos(ph)*Math.sin(th),Math.cos(th),Math.sin(ph)*Math.sin(th)];}
+const proTex=paint(1024,512,(u,v)=>{const[x,y,z]=sph(u,v);
+ const az=Math.abs(z);
+ if(az>0.88-0.3*Math.max(0,x+0.1)&&x>-0.75&&y>-0.45)return YEL;
+ if(y>0.2){ if(x>0.08&&x<0.5&&az<0.19*Math.min(1,(x-0.08)/0.2))return YEL;
+  if(((x+0.32)/0.1)**2+(z/0.075)**2<1)return YEL;}
+ return BLK;});
+// cara ventral
+const venTex=paint(512,512,(u,v)=>{const x=u*2-1,z=v*2-1;
+ if(((x-0.78)/0.07)**2+((Math.abs(z)-0.58)/0.16)**2<1)return IVO;
+ if(((x-0.6)/0.06)**2+((Math.abs(z)-0.62)/0.12)**2<1)return IVO;
+ if(x<0.35&&x>-0.9&&Math.abs(Math.sin((x+0.9)*16))<0.05&&Math.abs(z)<0.7)return [38,34,32];
+ return [22,20,20];});
+
+const C=h=>new T.Color(h).convertSRGBToLinear();
+const gloss=(map,col)=>new T.MeshPhysicalMaterial({map,color:col||0xffffff,roughness:0.42,metalness:0,clearcoat:0.45,clearcoatRoughness:0.35,side:T.DoubleSide});
+const mBlack=new T.MeshPhysicalMaterial({color:C(0x151313),roughness:0.35,clearcoat:0.6,clearcoatRoughness:0.25});
+const mLeg=new T.MeshStandardMaterial({color:C(0x121010),roughness:0.45});
+const mTar=new T.MeshStandardMaterial({color:C(0x3e281a),roughness:0.55});
+const mMand=new T.MeshStandardMaterial({color:C(0xefdc94),roughness:0.5});
+const mAnt=new T.MeshStandardMaterial({color:C(0x2c1d14),roughness:0.6});
+
+const bug=new T.Group();scene.add(bug);bug.position.x=0.38;
+
+/* élitros: geometría paramétrica con uv = (base→ápice, sutura→margen) */
+const PM=1.8;
+const prof=u=>u<0.35?Math.sqrt(1-((0.35-u)/0.46)**2):Math.sqrt(Math.max(0,1-((u-0.35)/0.65)**2));
+const eP=(u,p,s)=>{const R=prof(u);return new T.Vector3(0.42-u*2.25,R*Math.cos(p)*0.84-0.06,s*R*Math.sin(p)*0.9);};
+function elytron(s){const U=110,V=56,pos=[],uv=[],idx=[];
+ for(let i=0;i<=U;i++)for(let j=0;j<=V;j++){const u=i/U,p=j/V*PM,v=eP(u,p,s);pos.push(v.x,v.y,v.z);uv.push(u,1-j/V);}
+ for(let i=0;i<U;i++)for(let j=0;j<V;j++){const a=i*(V+1)+j,b=a+V+1;s>0?idx.push(a,b,a+1,b,b+1,a+1):idx.push(a,a+1,b,b,a+1,b+1);}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;}
+const HY=0.78;
+const ely=[1,-1].map(s=>{const piv=new T.Group();piv.position.set(0.42,HY,0);const m=new T.Mesh(elytron(s),gloss(elyTex));m.position.set(-0.42,-HY,0);piv.add(m);piv.userData.s=s;bug.add(piv);return piv;});
+
+/* abdomen y alas vestigiales (visibles al abrir) */
+const abd=new T.Mesh(new T.SphereGeometry(1,40,24),new T.MeshStandardMaterial({color:C(0x2a2422),roughness:0.6}));abd.scale.set(1.0,0.3,0.68);abd.position.set(-0.62,0.02,0);bug.add(abd);
+const wingShape=new T.Shape();wingShape.moveTo(0,0);wingShape.bezierCurveTo(-0.12,0.1,-0.42,0.14,-0.5,0.05);wingShape.bezierCurveTo(-0.44,-0.06,-0.15,-0.08,0,0);
+const mWing=new T.MeshStandardMaterial({color:C(0xd9c79c),transparent:true,opacity:0.75,roughness:0.4,side:T.DoubleSide});
+const wings=[1,-1].map(s=>{const w=new T.Mesh(new T.ShapeGeometry(wingShape,20),mWing);w.rotation.x=-Math.PI/2;w.scale.set(1,s,1);w.position.set(0.25,0.34,s*0.22);w.rotation.z=s*-0.35;bug.add(w);return w;});
+
+/* pronoto, cabeza */
+const pro=new T.Mesh(new T.SphereGeometry(1,96,64),gloss(proTex));pro.scale.set(0.44,0.5,0.62);pro.position.set(0.6,-0.04,0);bug.add(pro);
+const head=new T.Mesh(new T.SphereGeometry(1,48,32),mBlack);head.scale.set(0.22,0.2,0.33);head.position.set(1.02,-0.06,0);bug.add(head);
+const mEye=new T.MeshPhysicalMaterial({color:C(0x2e2a28),roughness:0.15,clearcoat:1});
+[1,-1].forEach(s=>{const e=new T.Mesh(new T.SphereGeometry(0.075,20,14),mEye);e.position.set(1.07,0.0,s*0.25);bug.add(e);});
+
+function rod(a,b,r,mat,r2){const v=new T.Vector3().subVectors(b,a),m=new T.Mesh(new T.CylinderGeometry(r2??r*0.8,r,v.length(),12),mat);m.position.copy(a).addScaledVector(v,0.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.clone().normalize());bug.add(m);return m;}
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+[1,-1].forEach(s=>{
+ // mandíbulas: amarillo claro con ápice oscuro
+ rod(V(1.16,-0.14,s*0.1),V(1.26,-0.16,s*0.06),0.035,mMand,0.028);
+ rod(V(1.26,-0.16,s*0.06),V(1.31,-0.165,s*0.02),0.028,mTar,0.006);
+ // antenas cortas con maza
+ const tube=new T.TubeGeometry(new T.CatmullRomCurve3([V(1.1,-0.02,s*0.22),V(1.2,0.0,s*0.33),V(1.27,-0.02,s*0.44)]),16,0.017,8);
+ bug.add(new T.Mesh(tube,mAnt));
+ const club=new T.Mesh(new T.SphereGeometry(1,16,12),mAnt);club.scale.set(0.05,0.035,0.075);club.position.set(1.29,-0.03,s*0.49);club.rotation.y=-s*0.6;bug.add(club);
+ // patas
+ [[0.62,0.55,-0.5],[0.0,-0.05,-0.6],[-0.45,-0.75,-0.65]].forEach(([x,dx,dz])=>{
+  const a=V(x,-0.16,s*0.28),k=V(x+dx*0.45,-0.22,s*0.72),f=V(x+dx*0.85,-0.43,s*0.92),t=V(x+dx*1.2,-0.45,s*0.98);
+  rod(a,k,0.055,mLeg,0.045);rod(k,f,0.042,mLeg,0.03);rod(f,t,0.028,mTar,0.022);});
+});
+
+/* cara ventral */
+const ven=new T.Mesh(new T.CircleGeometry(1,64),new T.MeshStandardMaterial({map:venTex,roughness:0.5,side:T.DoubleSide}));
+ven.rotation.x=Math.PI/2;ven.scale.set(1.0,0.8,1);ven.position.set(-0.68,-0.22,0);bug.add(ven);
+
+/* sombra */
+const sc=document.createElement('canvas');sc.width=sc.height=128;const sx=sc.getContext('2d'),gr=sx.createRadialGradient(64,64,6,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.28)');gr.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=gr;sx.fillRect(0,0,128,128);
+const shadow=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false}));
+shadow.rotation.x=-Math.PI/2;shadow.scale.set(3.6,2.6,1);shadow.position.set(-0.3,-0.46,0);bug.add(shadow);
+
+/* rótulos */
+const TAGS=[
+ ['Mancha subapical en aleta de tiburón',()=>eP(0.87,0.35,1),ely[0]],
+ ['Manchas discales separadas 1,5–2 diámetros',()=>eP(0.36,0.43,-1),ely[1]],
+ ['Borde amarillo que une las manchas',()=>eP(0.5,0.98,1),ely[0]],
+ ['Mancha pronotal anterior en escudo',()=>V(0.6+0.44*0.28,-0.04+0.5*0.95,0),null],
+ ['Margen pronotal amarillo',()=>V(0.66,0.12,0.6),null],
+ ['Mandíbulas amarillo claro, ápice oscuro',()=>V(1.27,-0.16,0.06),null],
+ ['Ala posterior vestigial',()=>V(0.0,0.3,0.32),null,true]];
+tagBox.innerHTML=TAGS.map(t=>`<div class="tag">${t[0]}</div>`).join('');
+const tagEls=[...tagBox.children];
+const ray=new T.Raycaster(),hitObjs=[];bug.traverse(o=>{if(o.isMesh&&o!==shadow&&!wings.includes(o))hitObjs.push(o);});
+let showTags=true,openT=0,openTarget=0,spin=false,focus=-1;
+window.bugFocus=i=>{focus=i;tagEls.forEach((el,j)=>el.classList.toggle('hot',j===i));};
+
+function placeTags(){
+ const w=cv.clientWidth,h=cv.clientHeight,placed=[];
+ TAGS.forEach((t,i)=>{const el=tagEls[i];
+  if(!showTags||(t[3]&&openT<0.6)||(focus>=0&&focus!==i)){el.style.opacity=0;return;}
+  const p=t[1]();
+  if(t[2]){p.sub(V(0.42,HY,0));p.applyEuler(t[2].rotation);p.add(t[2].position);}
+  p.applyMatrix4(bug.matrixWorld);
+  const d=p.distanceTo(cam.position);ray.set(cam.position,p.clone().sub(cam.position).normalize());
+  const hit=ray.intersectObjects(hitObjs,false)[0];
+  const vis=t[3]?true:(!hit||hit.distance>d-0.04);
+  const s=p.clone().project(cam);
+  const x=(s.x+1)/2*w,y=(1-s.y)/2*h,lw=el.offsetWidth+14,right=x>w*0.5;
+  const r={x0:right?x:x-lw,x1:right?x+lw:x,y0:y-14,y1:y+14};
+  const fits=r.x0>4&&r.x1<w-4&&y>40&&y<h-64;
+  const clash=focus<0&&placed.some(q=>r.x0<q.x1&&r.x1>q.x0&&r.y0<q.y1&&r.y1>q.y0);
+  const on=vis&&fits&&!clash;
+  el.style.opacity=on?1:0;if(on)placed.push(r);
+  el.style.left=x+'px';el.style.top=y+'px';
+  if(!right){el.style.transform='translate(calc(-100% - 10px),-50%)';el.classList.add('r');}else{el.style.transform='';el.classList.remove('r');}
+ });
+}
+
+/* vistas */
+const VIEWS={'v-iso':[3.6,3.0,4.4],'v-dor':[0.001,6.4,0.4],'v-lat':[-0.2,0.5,6.2],'v-fro':[6.0,0.9,0.001],'v-ven':[0.001,-6.2,0.5]};
+let tween=null;
+Object.keys(VIEWS).forEach(id=>document.getElementById(id).addEventListener('click',()=>{
+ Object.keys(VIEWS).forEach(k=>document.getElementById(k).setAttribute('aria-pressed',k===id));
+ const to=V(...VIEWS[id]);if(reduce){cam.position.copy(to);return;}
+ tween={from:cam.position.clone(),to,t:0};}));
+const tg=(id,fn)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on);});};
+tg('t-open',on=>{openTarget=on?1:0;if(reduce)openT=openTarget;});
+tg('t-tags',on=>{showTags=on;});
+tg('t-spin',on=>{spin=on;ctl.autoRotate=on;ctl.autoRotateSpeed=1.6;});
+
+function size(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?46:32;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+
+let last=performance.now();
+function frame(now){
+ const dt=Math.min(0.05,(now-last)/1000);last=now;
+ if(tween){tween.t=Math.min(1,tween.t+dt*1.6);const e=1-(1-tween.t)**3;cam.position.lerpVectors(tween.from,tween.to,e);if(tween.t>=1)tween=null;}
+ if(openT!==openTarget){openT+=Math.sign(openTarget-openT)*Math.min(Math.abs(openTarget-openT),dt*1.4);}
+ const e=openT*openT*(3-2*openT);
+ ely.forEach(p=>{const s=p.userData.s;p.rotation.set(s*-0.85*e,0,-0.16*e);});
+ wings.forEach((w,i)=>{w.visible=openT>0.02;});
+ ctl.update();renderer.render(scene,cam);placeTags();
+ const ppu=cv.clientHeight/(2*Math.tan(cam.fov*Math.PI/360)*cam.position.distanceTo(ctl.target));sbar.style.width=(ppu*0.94).toFixed(0)+'px';
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
