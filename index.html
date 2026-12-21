@@ -116,9 +116,10 @@ h1{font-size:clamp(34px,4.6vw,48px);font-weight:700;font-style:italic;letter-spa
 .hint3d{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(22,25,27,.82);color:#fff;font-size:14px;font-weight:500;padding:10px 16px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap}
 .hint3d.on{opacity:1}
 #c3d:active{cursor:grabbing}
-.tag{position:absolute;pointer-events:none;font-size:12.5px;line-height:1.25;color:var(--ink);padding:2px 4px;transform:translate(8px,-50%);white-space:nowrap;transition:opacity .2s;text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 2px var(--card)}
+.tag{position:absolute;pointer-events:none;font-size:12.5px;line-height:1.25;color:var(--ink);padding:2px 6px;background:color-mix(in srgb,var(--card) 82%,transparent);border-radius:5px;transform:translate(8px,-50%);white-space:nowrap;transition:opacity .2s;text-shadow:0 0 3px var(--card),0 0 3px var(--card),0 0 2px var(--card)}
 .tag::before{content:"";position:absolute;left:-10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--card);border:1.5px solid var(--ink)}
 .tag.r::before{left:auto;right:-10px}
+#tagLines{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;stroke:var(--ink);stroke-width:1.2;fill:var(--ink)}
 .tag.hot{font-weight:600;font-size:13.5px}.tag.hot::before{background:var(--yel);border-color:#16140f;width:9px;height:9px;margin-top:-4.5px}
 .scale3d{position:absolute;right:18px;top:12px;font:12px var(--mono);color:var(--faint);text-align:right}
 .scale3d i{display:block;height:5px;margin-top:4px;margin-left:auto;background:linear-gradient(90deg,var(--ink) 50%,var(--card) 50%);border:1px solid var(--ink)}
@@ -299,7 +300,7 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
  .iucn .ic div .lucide{display:none}
  .iucn{gap:8px}
  .mlist{grid-template-columns:minmax(0,1fr)}
- .tag{font-size:11.5px;white-space:normal;width:max-content;max-width:42vw;background:color-mix(in srgb,var(--card) 82%,transparent);border-radius:5px;padding:2px 6px;line-height:1.2}
+ .tag{font-size:10.5px;white-space:normal;width:max-content;max-width:min(30vw,118px);line-height:1.2}
  .stage{min-height:0}#c3d{flex:none;height:340px;min-height:0}
  .bt small{display:none}.logo img{height:28px}
  .card{padding:16px}.card.v3d,.card.map{padding:0}.v3d .ch,.map .ch{padding:14px 16px 0}.note3d{padding:0 16px 12px}
@@ -353,6 +354,7 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
    <div class="stage" id="stage">
     <div class="loading" id="loading">Cargando modelo 3D…</div>
     <canvas id="c3d" aria-label="Modelo 3D interactivo de Eriopis maricunga. Arrastre para girar, rueda o pellizco para acercar."></canvas>
+    <svg id="tagLines" aria-hidden="true"></svg>
     <div id="tags"></div>
     <div class="hint3d" id="hint3d" aria-hidden="true">Use dos dedos para girar el modelo</div>
     <div class="scale3d" id="scale3d">1 mm<i id="sbar" style="width:60px"></i></div>
@@ -880,14 +882,15 @@ const TAGS=[
  ['Margen pronotal amarillo',()=>V(0.66,0.12,0.6),null],
  ['Mandíbulas amarillo claro, ápice oscuro',()=>V(1.27,-0.16,0.06),null],
  ['Ala posterior vestigial',()=>V(0.0,0.3,0.32),null,true]];
-tagBox.innerHTML=TAGS.map(t=>`<div class="tag">${t[0]}</div>`).join('');
+const tagLines=document.getElementById('tagLines');
+tagBox.innerHTML=TAGS.map(t=>`<div class="tag" style="opacity:0">${t[0]}</div>`).join('');
 const tagEls=[...tagBox.children];
 const ray=new T.Raycaster(),hitObjs=[];bug.traverse(o=>{if(o.isMesh&&o!==shadow&&!wings.includes(o))hitObjs.push(o);});
 let showTags=true,openT=0,openTarget=0,spin=false,focus=-1;
 window.bugFocus=i=>{focus=i;tagEls.forEach((el,j)=>el.classList.toggle('hot',j===i));};
 
 function placeTags(){
- const w=cv.clientWidth,h=cv.clientHeight,placed=[];
+ const w=cv.clientWidth,h=cv.clientHeight,placed=[];let lines='';
  TAGS.forEach((t,i)=>{const el=tagEls[i];
   if(!showTags||(t[3]&&openT<0.6)||(focus>=0&&focus!==i)){el.style.opacity=0;return;}
   const p=t[1]();
@@ -899,14 +902,19 @@ function placeTags(){
   const s=p.clone().project(cam);
   const x=(s.x+1)/2*w,y=(1-s.y)/2*h,lw=el.offsetWidth+14,lh=Math.max(14,el.offsetHeight/2+4),out=x>w*0.5;
   /* Primero hacia afuera del modelo; si no cabe (pantallas angostas), hacia el otro lado */
-  const rect=rt=>({x0:rt?x:x-lw,x1:rt?x+lw:x,y0:y-lh,y1:y+lh});
-  const ok=q=>q.x0>4&&q.x1<w-4&&y>40&&y<h-64&&!(focus<0&&placed.some(o=>q.x0<o.x1&&q.x1>o.x0&&q.y0<o.y1&&q.y1>o.y0));
-  const right=ok(rect(out))?out:ok(rect(!out))?!out:null;
-  const on=vis&&right!==null;
-  el.style.opacity=on?1:0;if(on)placed.push(rect(right));
-  el.style.left=x+'px';el.style.top=y+'px';
+  /* Se prueba: hacia afuera, hacia el otro lado y, si choca con otro rótulo, corrido arriba o abajo con una línea guía */
+  const rect=(rt,dy)=>({x0:rt?x:x-lw,x1:rt?x+lw:x,y0:y+dy-lh,y1:y+dy+lh});
+  const ok=(q,dy)=>q.x0>4&&q.x1<w-4&&q.y0>6&&q.y1<h-24&&!(q.x1>w-140&&q.y0<52)&&!(focus<0&&placed.some(o=>q.x0<o.x1&&q.x1>o.x0&&q.y0<o.y1&&q.y1>o.y0));
+  const st=2*lh+4;let pick=null;
+  if(y>36&&y<h-60)for(const dy of [0,-st,st]){for(const rt of [out,!out]){if(ok(rect(rt,dy),dy)){pick=[rt,dy];break;}}if(pick)break;}
+  const on=vis&&pick!==null;
+  el.style.opacity=on?1:0;if(!on)return;
+  const [right,dy]=pick;placed.push(rect(right,dy));
+  el.style.left=x+'px';el.style.top=(y+dy)+'px';
   if(!right){el.style.transform='translate(calc(-100% - 10px),-50%)';el.classList.add('r');}else{el.style.transform='';el.classList.remove('r');}
+  if(dy)lines+=`<line x1="${x-6.5}" y1="${y}" x2="${x-6.5}" y2="${y+dy}"/><circle cx="${x-6.5}" cy="${y}" r="2.5"/>`;
  });
+ tagLines.innerHTML=lines;
 }
 
 /* vistas */
