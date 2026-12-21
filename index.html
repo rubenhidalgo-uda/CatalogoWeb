@@ -104,7 +104,7 @@ h1{font-size:clamp(34px,4.6vw,48px);font-weight:700;font-style:italic;letter-spa
 .ch>span{font-size:13px;color:var(--faint)}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.gtop{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:20px}
+.gtop{display:grid;grid-template-columns:minmax(330px,1fr) minmax(0,1.45fr);gap:20px}
 .gmat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:20px}
 .small{font-size:13px;color:var(--mute)}
 
@@ -319,6 +319,12 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
  <p class="lede">Mariquita negra con manchas amarillas a anaranjadas, descubierta en los humedales salinos del Parque Nacional Nevado de Tres Cruces. Es el coccinélido registrado más al sur por encima de los 4.000 m en Sudamérica.</p>
 
  <div class="gtop">
+  <div class="card det">
+   <div class="ch"><h3><i>E. maricunga</i></h3><span class="pill y">Especie nueva · 2026</span></div>
+   <div class="hab" id="habBtn"><img src="habitus.jpg" alt="Hábitus dorsal del adulto de Eriopis maricunga"></div>
+   <div id="kv"></div>
+  </div>
+
   <div class="card v3d">
    <div class="ch"><h3><i data-lucide="box" aria-hidden="true"></i>Modelo 3D</h3><span>Arrastre para girar · rueda o pellizco para acercar</span></div>
    <div class="stage" id="stage">
@@ -342,12 +348,6 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
     <div class="chars" id="chars"></div>
    </div>
    <div class="note3d">Reconstrucción elaborada con apoyo de IA a partir de la descripción del holotipo. No es un escaneo del ejemplar.</div>
-  </div>
-
-  <div class="card det">
-   <div class="ch"><h3><i>E. maricunga</i></h3><span class="pill y">Especie nueva · 2026</span></div>
-   <div class="hab" id="habBtn"><img src="habitus.jpg" alt="Hábitus dorsal del adulto de Eriopis maricunga"></div>
-   <div id="kv"></div>
   </div>
  </div>
 </section>
